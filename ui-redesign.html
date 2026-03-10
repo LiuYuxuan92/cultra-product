@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>炫技版 Dashboard</title>
+  <style>
+    :root{
+      --bg:#070b1a;
+      --card:rgba(255,255,255,.08);
+      --stroke:rgba(255,255,255,.18);
+      --text:#e8ecff;
+      --muted:#a9b4df;
+      --accent:#7c5cff;
+      --accent2:#00d4ff;
+      --ok:#2dd4bf;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -20%, #3b82f655, transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, #a855f755, transparent 60%),
+        linear-gradient(145deg,#050816,#0b1228 45%,#0a1022);
+      min-height:100vh;
+      padding:24px;
+    }
+    .container{max-width:1200px;margin:0 auto;display:grid;gap:18px}
+    .glass{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      backdrop-filter: blur(10px);
+      box-shadow:0 10px 30px #00000055, inset 0 1px 0 #ffffff22;
+    }
+    .header{padding:18px 22px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 25px #7c5cff88}
+    .actions{display:flex;gap:10px}
+    button{
+      border:0;cursor:pointer;color:#fff;padding:10px 14px;border-radius:12px;
+      background:linear-gradient(135deg,#7c5cff,#00d4ff);font-weight:600
+    }
+    .ghost{background:#ffffff1a;border:1px solid #ffffff2b}
+
+    .hero{padding:26px;display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
+    .hero h1{margin:0 0 10px;font-size:30px;line-height:1.2}
+    .sub{color:var(--muted);margin-bottom:16px}
+    .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;border-radius:999px;background:#00d4ff1e;border:1px solid #00d4ff44}
+
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .kpi{padding:16px}
+    .kpi .t{font-size:12px;color:var(--muted)}
+    .kpi .v{font-size:28px;font-weight:800;margin-top:8px}
+    .kpi .d{font-size:12px;margin-top:6px}
+
+    .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    .panel{padding:18px}
+    .title{font-size:16px;font-weight:700;margin-bottom:12px}
+
+    .bars{display:grid;gap:12px}
+    .bar{display:grid;grid-template-columns:90px 1fr 42px;align-items:center;gap:10px}
+    .track{height:10px;border-radius:999px;background:#ffffff1a;overflow:hidden}
+    .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#00d4ff,#7c5cff)}
+
+    .cards{display:grid;gap:10px}
+    .mini{padding:14px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff1c;display:flex;justify-content:space-between}
+
+    .footer{padding:12px 18px;color:var(--muted);font-size:12px;text-align:center}
+
+    @media (max-width: 980px){
+      .hero,.layout{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="glass header">
+      <div class="brand"><div class="logo"></div>LYX Vision · 炫技版控制台</div>
+      <div class="actions">
+        <button class="ghost">探索</button>
+        <button>去计划</button>
+      </div>
+    </div>
+
+    <div class="glass hero">
+      <div>
+        <span class="pill">⚡ AI 强化模式已开启</span>
+        <h1>把「可用」升级成「惊艳」</h1>
+        <div class="sub">高对比玻璃拟态 + 霓虹渐变 + 更强信息层级。保留原有业务逻辑，只重做视觉与交互表现。</div>
+        <button>查看演示流程</button>
+      </div>
+      <div class="glass panel" style="background:linear-gradient(135deg,#7c5cff22,#00d4ff22)">
+        <div class="title">今日状态</div>
+        <div style="font-size:38px;font-weight:900;line-height:1">92<span style="font-size:16px;color:var(--muted)">/100</span></div>
+        <div style="margin-top:8px;color:#9df4e0">▲ 12% 较昨日提升</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="glass kpi"><div class="t">任务完成</div><div class="v">128</div><div class="d" style="color:var(--ok)">+18.2%</div></div>
+      <div class="glass kpi"><div class="t">活跃用户</div><div class="v">3,420</div><div class="d" style="color:var(--ok)">+6.9%</div></div>
+      <div class="glass kpi"><div class="t">转化率</div><div class="v">24.8%</div><div class="d" style="color:var(--warn)">-1.1%</div></div>
+      <div class="glass kpi"><div class="t">异常告警</div><div class="v">3</div><div class="d" style="color:var(--danger)">需处理</div></div>
+    </div>
+
+    <div class="layout">
+      <div class="glass panel">
+        <div class="title">模块热度</div>
+        <div class="bars">
+          <div class="bar"><div>成长</div><div class="track"><div class="fill" style="width:88%"></div></div><div>88</div></div>
+          <div class="bar"><div>社交</div><div class="track"><div class="fill" style="width:73%"></div></div><div>73</div></div>
+          <div class="bar"><div>专注</div><div class="track"><div class="fill" style="width:64%"></div></div><div>64</div></div>
+          <div class="bar"><div>探索</div><div class="track"><div class="fill" style="width:91%"></div></div><div>91</div></div>
+        </div>
+      </div>
+      <div class="glass panel">
+        <div class="title">智能建议</div>
+        <div class="cards">
+          <div class="mini"><span>优化首页 CTA 层级</span><b>高优先</b></div>
+          <div class="mini"><span>合并次要入口，减轻认知负担</span><b>中优先</b></div>
+          <div class="mini"><span>图标风格统一为圆角线性</span><b>中优先</b></div>
+          <div class="mini"><span>底部导航加入动效反馈</span><b>高优先</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass footer">Demo by 小月月 🌙 · 你可以直接把这个视觉方向交给前端继续组件化</div>
+  </div>
+</body>
+</html>
