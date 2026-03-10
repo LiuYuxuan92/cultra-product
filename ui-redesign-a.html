@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A版·极简高级</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#e5e5ea;--pri:#0a84ff;--r:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",Inter,sans-serif;color:var(--text)}
+.wrap{max-width:920px;margin:16px auto;background:#fafafa;border:1px solid #e9e9ee;border-radius:24px;overflow:hidden}
+.top{padding:24px 20px 12px}.row{display:flex;justify-content:space-between;align-items:center}.search{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--muted);font-size:13px;background:#fff}
+h1{margin:0;font-size:34px;letter-spacing:-.4px}.desc{color:var(--muted);font-size:13px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 14px 12px;padding:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{background:#fbfbfc;border:1px solid #f0f0f2;border-radius:12px;padding:12px;text-align:center}.num{font-size:28px;font-weight:700}.lab{font-size:12px;color:var(--muted)}
+.section{padding:6px 14px}.section h2{margin:10px 0;font-size:30px;letter-spacing:-.5px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.a b{display:block;margin-top:8px}.a span{font-size:12px;color:var(--muted)}
+.chip{display:inline-block;background:#eef2f7;border:1px solid #dde5ef;border-radius:12px;padding:10px 12px}
+.title{display:flex;justify-content:space-between;align-items:center}.more{color:var(--pri);font-weight:600;font-size:14px}
+.dish{width:290px}.badge{display:inline-block;background:#eef5ff;color:#0a84ff;border-radius:999px;padding:4px 8px;font-size:12px}.dish h3{font-size:30px;margin:8px 0}.meta span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 8px;margin:0 6px 6px 0;font-size:12px;color:var(--muted)}
+.btns{display:flex;gap:8px}.btn{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff}.btn.pri{background:#111;color:#fff;border-color:#111}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff;padding:10px 0;margin-top:14px}.item{text-align:center;color:#8e8e93;font-size:12px}.item.on{color:#111;font-weight:700}
+</style></head><body><div class="wrap">
+<div class="top"><div class="row"><div><h1>今天吃点什么？</h1><div class="desc">先看今天安排，再决定下一顿。</div></div><div class="search">搜索</div></div></div>
+<div class="card"><div class="row"><b>Today Dashboard</b><span style="font-size:12px;color:#0a84ff">进入周计划</span></div><div class="kpis"><div class="kpi"><div class="num">1</div><div class="lab">已计划</div></div><div class="kpi"><div class="num">0</div><div class="lab">已完成</div></div><div class="kpi"><div class="num">2</div><div class="lab">待决定</div></div></div><div style="margin-top:10px;padding:10px;border:1px dashed #e5e5ea;border-radius:12px;display:flex;justify-content:space-between"><div><b>午餐</b><div style="font-size:12px;color:#6e6e73">红烧肉 · 西红柿牛腩</div></div><span style="font-size:12px;color:#6e6e73">Planned</span></div></div>
+<div class="section"><h2>Quick Actions</h2><div class="actions"><div class="a">📅<b>计划</b><span>安排本周与今天</span></div><div class="a">🍤<b>找一菜两吃</b><span>直接去 Search</span></div><div class="a">🧾<b>记录爆炸</b><span>保留反馈到入口</span></div><div class="a">🛒<b>购物清单</b><span>看/清理与缺口</span></div></div></div>
+<div class="section"><h2>Reminder Strip</h2><div class="chip"><b>购物清单还有 4 项未处理</b><div style="font-size:12px;color:#6e6e73">33% 已准备</div></div></div>
+<div class="section" style="padding-bottom:16px"><div class="title"><h2 style="margin:10px 0">One Dish, Two Ways</h2><span class="more">去搜索</span></div><div style="font-size:13px;color:#6e6e73;margin-bottom:10px">保留真实烹饪逻辑，同时把入口抬升到主视觉。</div><div class="card dish" style="margin:0"><span class="badge">主推荐</span><h3>白切鸡</h3><div style="color:#6e6e73;font-size:14px;margin-bottom:10px">适合工作日晚速上桌，减少做饭负担。</div><div class="meta"><span>约30分钟</span><span>稍微需要准备</span><span>命中家常偏好</span></div><div class="btns"><button class="btn">看详情</button><button class="btn pri">进计划</button></div></div></div>
+<div class="nav"><div class="item on">🏠<br>首页</div><div class="item">🔧<br>功能</div><div class="item">📋<br>计划</div><div class="item">👤<br>我的</div></div>
+</div></body></html>
