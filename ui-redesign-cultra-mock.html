@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>C-Ultra Mock · 首页数据+菜谱图</title>
+  <style>
+    :root{--bg:#f3eee8;--paper:#fffdf9;--paper2:#fff8f2;--text:#1f1a15;--muted:#7d6f63;--line:#e8dccf;--pri:#c97835;--pri2:#e4a764;--ok:#3e7f5b}
+    [data-theme="dark"]{--bg:#0f1115;--paper:#171a21;--paper2:#141821;--text:#eef1f7;--muted:#9aa4b2;--line:#2a3140;--pri:#ff8e3c;--pri2:#ffc078;--ok:#5fd29b}
+    *{box-sizing:border-box} body{margin:0;font-family:"PingFang SC",Inter,sans-serif;background:var(--bg);color:var(--text)}
+    .app{max-width:920px;margin:16px auto;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg)}
+    .top{padding:18px 16px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px} h1{margin:0;font-size:34px}
+    .desc{font-size:13px;color:var(--muted);margin-top:4px}.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 12px;cursor:pointer;color:var(--muted)}
+    .card{margin:0 12px 10px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--paper),var(--paper2));padding:12px}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpi{text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px}.kpi b{font-size:24px}
+    .muted{color:var(--muted);font-size:12px}
+    .qa{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qa .item{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper)}
+    .sec-title{font-size:28px;margin:8px 12px}
+    .dish-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 12px 12px}
+    .dish{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+    .thumb{height:120px;background-size:cover;background-position:center;position:relative}
+    .badge{position:absolute;left:8px;top:8px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-size:12px;padding:4px 8px;border-radius:999px}
+    .info{padding:10px}.info h3{margin:0 0 6px;font-size:20px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+    .tags span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 6px;color:var(--muted)}
+    .btns{display:flex;gap:8px;margin-top:8px}.btn{flex:1;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--text)}.btn.pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0}
+    .nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:10px 0;background:var(--paper)}.nav div{text-align:center;color:var(--muted);font-size:12px}
+    @media (max-width:760px){.dish-list{grid-template-columns:1fr}.qa{grid-template-columns:1fr}h1{font-size:28px}}
+  </style>
+</head>
+<body data-theme="light">
+<div class="app">
+  <div class="top">
+    <div class="row"><div><h1>今天吃点什么？</h1><div class="desc" id="dateLine"></div></div><button class="chip" id="themeBtn">🌗 主题</button></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:8px"><b>Today Dashboard</b><span class="muted" id="weekPlan">进入周计划</span></div>
+    <div class="kpis" id="kpis"></div>
+    <div style="margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:10px" id="mealSummary"></div>
+  </div>
+
+  <div class="sec-title">Quick Actions</div>
+  <div class="card qa" id="actions"></div>
+
+  <div class="sec-title">One Dish, Two Ways</div>
+  <div class="dish-list" id="dishList"></div>
+
+  <div class="nav"><div>🏠 首页</div><div>🔧 功能</div><div>📋 计划</div><div>👤 我的</div></div>
+</div>
+
+<script>
+const mock = {
+  dashboard:{ planned:2, done:1, pending:3, meal:'午餐：香菇滑鸡 + 蒜蓉菜心', weekLabel:'本周已安排 9 餐' },
+  actions:[
+    {icon:'📅',name:'计划',desc:'安排本周与今天'},
+    {icon:'🍤',name:'找一菜两吃',desc:'直接去 Search'},
+    {icon:'🧾',name:'记录偏好',desc:'保留反馈到入口'},
+    {icon:'🛒',name:'购物清单',desc:'看/清理与缺口'}
+  ],
+  dishes:[
+    {name:'白切鸡',desc:'工作日晚速上桌，清爽不腻',time:'30分钟',score:'4.8',img:'https://images.unsplash.com/photo-1604908176997-43145dfa4a9e?auto=format&fit=crop&w=800&q=60'},
+    {name:'番茄牛腩',desc:'一锅搞定，汤汁拌饭很顶',time:'55分钟',score:'4.9',img:'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=60'},
+    {name:'干锅土豆片',desc:'重口但下饭，适合周末',time:'25分钟',score:'4.7',img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=60'}
+  ]
+};
+
+document.getElementById('dateLine').textContent = `今天 ${new Date().toLocaleDateString('zh-CN')} · 先看安排再开做`;
+const kpis=[['已计划',mock.dashboard.planned],['已完成',mock.dashboard.done],['待决定',mock.dashboard.pending]];
+document.getElementById('kpis').innerHTML = kpis.map(([k,v])=>`<div class='kpi'><b>${v}</b><div class='muted'>${k}</div></div>`).join('');
+document.getElementById('mealSummary').innerHTML = `<b>${mock.dashboard.meal}</b><div class='muted' style='margin-top:4px'>${mock.dashboard.weekLabel}</div>`;
+document.getElementById('actions').innerHTML = mock.actions.map(a=>`<div class='item'><div>${a.icon}</div><b>${a.name}</b><div class='muted'>${a.desc}</div></div>`).join('');
+document.getElementById('dishList').innerHTML = mock.dishes.map((d,i)=>`<div class='dish'><div class='thumb' style="background-image:url('${d.img}')"><span class='badge'>${i===0?'主推荐':'可替换'}</span></div><div class='info'><h3>${d.name}</h3><div class='muted'>${d.desc}</div><div class='tags'><span>${d.time}</span><span>评分 ${d.score}</span><span>家常菜</span></div><div class='btns'><button class='btn'>详情</button><button class='btn pri'>进计划</button></div></div></div>`).join('');
+
+document.getElementById('themeBtn').onclick=()=>{document.body.dataset.theme=document.body.dataset.theme==='dark'?'light':'dark'};
+</script>
+</body></html>
