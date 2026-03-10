@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>C版·高级质感</title>
+  <style>
+    :root{
+      --bg:#f4efe9;
+      --text:#1f1a15;
+      --muted:#7a6d62;
+      --line:#e8ddd1;
+      --paper:#fffdfb;
+      --pri:#c77735;
+      --pri2:#e3a15f;
+      --accent:#2f4858;
+      --ok:#3e7f5b;
+      --r:18px;
+      --shadow:0 12px 24px rgba(55,33,15,.08),0 2px 6px rgba(55,33,15,.04);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"SF Pro Display","PingFang SC",Inter,system-ui,sans-serif;background:radial-gradient(1200px 400px at 20% -20%,#fff8f0,transparent),linear-gradient(180deg,#f8f3ed,#f3ece4);color:var(--text)}
+    .app{max-width:920px;margin:16px auto;border-radius:26px;overflow:hidden;border:1px solid #eadfd4;background:var(--bg);box-shadow:0 30px 60px rgba(50,30,14,.13)}
+    .top{padding:24px 22px 14px;position:relative}
+    .top:after{content:"";position:absolute;right:-120px;top:-90px;width:320px;height:220px;background:radial-gradient(circle,#eecba855,transparent 65%)}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{margin:0;font-size:38px;letter-spacing:-.9px;font-weight:850}
+    .desc{margin-top:6px;color:var(--muted);font-size:13px}
+    .search{border:1px solid var(--line);padding:9px 14px;border-radius:999px;background:#fff;color:#b19479;font-size:13px;backdrop-filter:blur(5px)}
+
+    .card{margin:0 14px 12px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,#fffefc,#fffaf6);box-shadow:var(--shadow)}
+    .dashboard{padding:14px}
+    .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .head b{font-size:16px}
+    .link{font-size:12px;color:var(--pri);font-weight:700}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .kpi{padding:14px;border-radius:12px;border:1px solid #f0e4d7;background:linear-gradient(180deg,#fff,#fff9f3);text-align:center}
+    .kpi .n{font-size:30px;font-weight:850;line-height:1}
+    .kpi .l{font-size:12px;color:var(--muted);margin-top:5px}
+    .meal{margin-top:10px;padding:12px;border:1px dashed #e8d9c8;border-radius:12px;background:#fffcf8;display:flex;justify-content:space-between}
+    .pill{font-size:12px;background:#fff1e2;border:1px solid #ffd7b3;color:var(--pri);padding:4px 8px;border-radius:999px}
+
+    .section{padding:6px 14px}
+    .section h2{margin:10px 0;font-size:32px;letter-spacing:-.7px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .q{padding:14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#fffcf9);transition:.18s transform,.18s box-shadow}
+    .q:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(80,45,12,.10)}
+    .q .i{font-size:18px}.q b{display:block;margin-top:8px}.q span{font-size:12px;color:var(--muted)}
+
+    .strip{display:inline-block;padding:10px 12px;background:linear-gradient(135deg,#edf3ff,#f5f9ff);border:1px solid #dbe7ff;border-radius:12px}
+    .strip .s{font-size:12px;color:#6f80a0;margin-top:3px}
+
+    .title{display:flex;justify-content:space-between;align-items:center}
+    .more{font-size:14px;color:var(--pri);font-weight:800}
+    .sub{font-size:13px;color:var(--muted);margin:6px 0 12px}
+    .dish{width:310px;padding:14px}
+    .badge{display:inline-block;padding:4px 9px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:999px;font-size:12px;font-weight:700}
+    .dish h3{margin:10px 0 8px;font-size:30px;letter-spacing:-.5px}
+    .dish p{margin:0 0 10px;color:#6f6257;font-size:14px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .meta span{font-size:12px;border-radius:999px;padding:5px 9px;background:#f8f0e8;border:1px solid #ecdfd2;color:#77695c}
+    .btns{display:flex;gap:8px}.btn{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700}
+    .btn.pri{border:0;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+
+    .nav{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0;border-top:1px solid var(--line);background:#fffefc;margin-top:14px}
+    .item{text-align:center;color:#aa9380;font-size:12px}.item .ic{display:block;font-size:18px;margin-bottom:4px}.item.on{color:var(--pri);font-weight:800}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="row">
+        <div>
+          <h1>今天吃点什么？</h1>
+          <div class="desc">先看今天安排，再决定下一顿。</div>
+        </div>
+        <div class="search">⌕ 搜索</div>
+      </div>
+    </div>
+
+    <div class="card dashboard">
+      <div class="head"><b>Today Dashboard</b><span class="link">进入周计划</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="n">1</div><div class="l">已计划</div></div>
+        <div class="kpi"><div class="n">0</div><div class="l">已完成</div></div>
+        <div class="kpi"><div class="n">2</div><div class="l">待决定</div></div>
+      </div>
+      <div class="meal"><div><b>午餐</b><div style="font-size:12px;color:var(--muted);margin-top:4px">红烧肉 · 西红柿牛腩</div></div><span class="pill">Planned</span></div>
+    </div>
+
+    <div class="section">
+      <h2>Quick Actions</h2>
+      <div class="grid">
+        <div class="q"><div class="i">📅</div><b>计划</b><span>安排本周与今天</span></div>
+        <div class="q"><div class="i">🍤</div><b>找一菜两吃</b><span>直接去 Search</span></div>
+        <div class="q"><div class="i">🧾</div><b>记录爆炸</b><span>保留反馈到入口</span></div>
+        <div class="q"><div class="i">🛒</div><b>购物清单</b><span>看/清理与缺口</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Reminder Strip</h2>
+      <div class="strip"><b>购物清单还有 4 项未处理</b><div class="s">33% 已准备</div></div>
+    </div>
+
+    <div class="section" style="padding-bottom:16px">
+      <div class="title"><h2 style="margin:10px 0">One Dish, Two Ways</h2><span class="more">去搜索</span></div>
+      <div class="sub">保留真实烹饪逻辑，同时把一菜两吃入口抬升到主视觉。</div>
+      <div class="card dish" style="margin:0">
+        <span class="badge">主推荐</span>
+        <h3>白切鸡</h3>
+        <p>适合工作日晚速上桌，减少做饭负担。</p>
+        <div class="meta"><span>约30分钟</span><span>稍微需要准备</span><span>命中家常偏好</span><span style="color:var(--ok)">适合后厨</span></div>
+        <div class="btns"><button class="btn">看详情</button><button class="btn pri">进计划</button></div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <div class="item on"><span class="ic">🏠</span>首页</div>
+      <div class="item"><span class="ic">🔧</span>功能</div>
+      <div class="item"><span class="ic">📋</span>计划</div>
+      <div class="item"><span class="ic">👤</span>我的</div>
+    </div>
+  </div>
+</body>
+</html>
