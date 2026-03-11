@@ -1,6 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
 
+import { AuthProvider } from '@/components/auth/auth-provider';
 import { ProductStateProvider } from '@/components/product-state/product-state-provider';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 
@@ -14,7 +15,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="zh-CN" data-theme="light">
       <body>
         <ThemeProvider>
-          <ProductStateProvider>{children}</ProductStateProvider>
+          <AuthProvider>
+            <ProductStateProvider>{children}</ProductStateProvider>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>
