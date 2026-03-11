@@ -1,6 +1,6 @@
 export type NavKey = 'home' | 'plan' | 'weekly' | 'shopping' | 'discover' | 'profile';
 
-export type NavHref = '/' | '/plan' | '/weekly' | '/shopping' | '/recipe' | '/settings';
+export type NavHref = '/' | '/plan' | '/weekly' | '/shopping' | '/recipe' | '/settings' | '/profile';
 
 export type HeroAction = {
   href: NavHref;
