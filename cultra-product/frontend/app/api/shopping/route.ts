@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { db } from '@/lib/db';
+import { db_ops } from '@/lib/db-persist';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -9,7 +9,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'userId is required' }, { status: 400 });
   }
   
-  const items = Array.from(db.shoppingItems.values()).filter(i => i.userId === userId);
+  const items = db_ops.getShoppingItems(userId);
   
   return NextResponse.json({ items });
 }
@@ -22,9 +22,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'userId and name are required' }, { status: 400 });
   }
   
-  const id = `shop_${Date.now()}`;
-  const item = { id, userId, name, amount, unit, checked: false, category };
-  db.shoppingItems.set(id, item);
+  const item = db_ops.addShoppingItem(userId, { name, amount, unit, category });
   
   return NextResponse.json({ item });
 }
@@ -37,14 +35,10 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: 'id is required' }, { status: 400 });
   }
   
-  const item = db.shoppingItems.get(id);
+  const item = db_ops.toggleShoppingItem(id, checked);
+  
   if (!item) {
     return NextResponse.json({ error: 'Item not found' }, { status: 404 });
-  }
-  
-  if (typeof checked === 'boolean') {
-    item.checked = checked;
-    db.shoppingItems.set(id, item);
   }
   
   return NextResponse.json({ item });
@@ -58,7 +52,7 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: 'id is required' }, { status: 400 });
   }
   
-  db.shoppingItems.delete(id);
+  db_ops.deleteShoppingItem(id);
   
   return NextResponse.json({ success: true });
 }

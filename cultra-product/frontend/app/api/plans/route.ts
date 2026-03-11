@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { db } from '@/lib/db';
+import { db_ops } from '@/lib/db-persist';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -10,24 +10,15 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'userId and date are required' }, { status: 400 });
   }
   
-  const key = `${userId}_${date}`;
-  let plan = db.dailyPlans.get(key);
+  let plan = db_ops.getPlan(userId, date);
   
   if (!plan) {
     // Create default plan
-    const id = `plan_${Date.now()}`;
-    plan = {
-      id,
-      userId,
-      date,
-      status: 'draft',
-      meals: [
-        { id: 'm1', type: 'breakfast', status: 'planned' },
-        { id: 'm2', type: 'lunch', status: 'planned' },
-        { id: 'm3', type: 'dinner', status: 'planned' }
-      ]
-    };
-    db.dailyPlans.set(key, plan);
+    plan = db_ops.createOrUpdatePlan(userId, date, [
+      { id: 'm1', type: 'breakfast', status: 'planned' },
+      { id: 'm2', type: 'lunch', status: 'planned' },
+      { id: 'm3', type: 'dinner', status: 'planned' }
+    ]);
   }
   
   return NextResponse.json({ plan });
@@ -41,16 +32,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'userId and date are required' }, { status: 400 });
   }
   
-  const key = `${userId}_${date}`;
-  const id = `plan_${Date.now()}`;
-  const plan = { 
-    id, 
-    userId, 
-    date, 
-    status: 'draft' as const, 
-    meals: meals || [] 
-  };
-  db.dailyPlans.set(key, plan);
+  const plan = db_ops.createOrUpdatePlan(userId, date, meals || []);
   
   return NextResponse.json({ plan });
 }

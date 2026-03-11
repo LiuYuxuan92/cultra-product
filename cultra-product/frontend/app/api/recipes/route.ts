@@ -1,14 +1,15 @@
 import { NextResponse } from 'next/server';
-import { db } from '@/lib/db';
+import { db_ops } from '@/lib/db-persist';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const mealType = searchParams.get('mealType');
   
-  let recipes = Array.from(db.recipes.values());
-  
+  let recipes;
   if (mealType) {
-    recipes = recipes.filter(r => r.mealTypes.includes(mealType));
+    recipes = db_ops.getRecipesByMealType(mealType);
+  } else {
+    recipes = db_ops.getAllRecipes();
   }
   
   return NextResponse.json({ recipes });

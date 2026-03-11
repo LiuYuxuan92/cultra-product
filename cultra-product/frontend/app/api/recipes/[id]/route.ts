@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
-import { db } from '@/lib/db';
+import { db_ops } from '@/lib/db-persist';
 
 export async function GET(
   request: Request,
   { params }: { params: { id: string } }
 ) {
-  const recipe = db.recipes.get(params.id);
+  const recipe = db_ops.getRecipeById(params.id);
   
   if (!recipe) {
     return NextResponse.json({ error: 'Recipe not found' }, { status: 404 });
