@@ -10,7 +10,34 @@ import { getPlanData } from '@/services/mock/plan';
 
 export function PlanPage() {
   const planData = getPlanData();
-  const { planStatuses, setPlanStatus } = useProductState();
+  const { planStatuses, setPlanStatus, setPlanMeal } = useProductState();
+
+  const presetMeals: Record<string, { title: string; desc: string; time: string }[]> = {
+    '早餐模块': [
+      { title: '早餐 · 南瓜小米粥', desc: '轻暖开胃，补足早间碳水', time: '08:00' },
+      { title: '早餐 · 鸡蛋酸奶碗', desc: '高蛋白，低脂', time: '08:00' },
+      { title: '早餐 · 燕麦蓝莓杯', desc: '快手复合碳水', time: '08:00' }
+    ],
+    '午餐模块': [
+      { title: '午餐 · 宫保鸡丁配杂粮饭', desc: '优先蛋白与稳定饱腹感', time: '12:30' },
+      { title: '午餐 · 香煎鸡胸沙拉', desc: '低脂高蛋白', time: '12:30' },
+      { title: '午餐 · 牛肉藜麦碗', desc: '高质量蛋白碳水', time: '12:30' }
+    ],
+    '晚餐模块': [
+      { title: '晚餐 · 低脂麻婆豆腐碗', desc: '保留川味，优化油盐', time: '19:10' },
+      { title: '晚餐 · 番茄牛腩', desc: '暖胃家常', time: '19:10' },
+      { title: '晚餐 · 蒜香鱼片', desc: '清淡高蛋白', time: '19:10' }
+    ]
+  };
+
+  const cycleMeal = (blockTitle: string) => {
+    const options = presetMeals[blockTitle] || [];
+    if (options.length === 0) return;
+    const current = planStatuses[blockTitle]?.meal;
+    const currentIdx = current ? options.findIndex(o => o.title === current.title) : -1;
+    const nextIdx = (currentIdx + 1) % options.length;
+    setPlanMeal(blockTitle, options[nextIdx]);
+  };
 
   return (
     <ProductPageShell
@@ -51,8 +78,9 @@ export function PlanPage() {
         <div className="stackGrid">
           {planData.mealBlocks.map((block) => {
             const current = planStatuses[block.title] ?? { status: block.status, accent: block.accent };
+            const currentMeal = current.meal;
             return (
-            <article key={block.title} className="simpleCard planCard">
+            <article key={block.title} className="simpleCard planCard" onClick={() => cycleMeal(block.title)} style={{cursor:'pointer'}}>
               <div className="listItem planCardHead">
                 <div>
                   <b>{block.title}</b>
@@ -60,6 +88,12 @@ export function PlanPage() {
                 </div>
                 <StatusSelect value={current} onChange={(next) => setPlanStatus(block.title, next)} />
               </div>
+              {currentMeal && (
+                <div style={{padding:'8px 0',marginTop:'8px',borderTop:'1px dashed var(--line)'}}>
+                  <div style={{fontSize:'.85rem',color:'var(--primary)',fontWeight:600}}>已选：{currentMeal.title}</div>
+                  <div style={{fontSize:'.75rem',color:'var(--muted)',marginTop:'2px'}}>{currentMeal.desc}</div>
+                </div>
+              )}
               <div className="detailList">
                 {block.items.map((item) => (
                   <div key={item} className="detailRow">

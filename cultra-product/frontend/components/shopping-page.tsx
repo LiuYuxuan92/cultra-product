@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+
 import { useProductState } from '@/components/product-state/product-state-provider';
 import { ProductPageShell } from '@/components/product-page-shell';
 import { SectionHeader } from '@/components/section-header';
@@ -9,7 +11,14 @@ import { getShoppingData } from '@/services/mock/shopping';
 
 export function ShoppingPage() {
   const shoppingData = getShoppingData();
-  const { shoppingChecks, toggleShoppingCheck } = useProductState();
+  const { shoppingChecks, toggleShoppingCheck, addShoppingItem, removeShoppingItem } = useProductState();
+  const [newItem, setNewItem] = useState('');
+
+  const handleAdd = () => {
+    if (!newItem.trim()) return;
+    addShoppingItem(newItem.trim());
+    setNewItem('');
+  };
 
   return (
     <ProductPageShell
@@ -47,6 +56,17 @@ export function ShoppingPage() {
 
       <section className="sectionBlock">
         <SectionHeader title="分区清单" subtitle="按超市动线拆分，顺手完成采购" />
+        <div style={{marginBottom:'12px',display:'flex',gap:'8px'}}>
+          <input 
+            type="text" 
+            placeholder="添加新食材..." 
+            value={newItem}
+            onChange={(e) => setNewItem(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
+            style={{flex:1,padding:'10px 12px',borderRadius:'12px',border:'1px solid var(--line)',background:'var(--surface)',color:'var(--text)'}}
+          />
+          <button onClick={handleAdd} className="btnPrimary" style={{padding:'10px 16px'}}>添加</button>
+        </div>
         <div className="stackGrid">
           {shoppingData.groups.map((group) => (
             <article key={group.title} className="simpleCard shoppingGroupCard">
@@ -57,7 +77,8 @@ export function ShoppingPage() {
                 return (
                 <label key={item.label} className="checkRow shoppingCheckRow">
                   <input type="checkbox" checked={checked} onChange={(e) => toggleShoppingCheck(item.label, e.target.checked)} />
-                  <span>{item.label}</span>
+                  <span style={{flex:1}}>{item.label}</span>
+                  <button onClick={() => removeShoppingItem(item.label)} style={{background:'none',border:'none',color:'var(--muted)',cursor:'pointer',fontSize:'.9rem'}}>✕</button>
                 </label>
               );})}
             </article>

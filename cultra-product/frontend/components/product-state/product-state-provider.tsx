@@ -15,8 +15,12 @@ type ProductStateContextValue = {
   shoppingListReady: boolean;
   feedback: string | null;
   setPlanStatus: (key: string, value: { status: string; accent: Accent; meal?: MealContent }) => void;
+  setPlanMeal: (key: string, meal: MealContent) => void;
   setWeeklyStatus: (key: string, value: { status: string; accent: Accent }) => void;
+  setWeeklyMeal: (key: string, meal: MealContent) => void;
   toggleShoppingCheck: (key: string, next?: boolean) => void;
+  addShoppingItem: (label: string) => void;
+  removeShoppingItem: (label: string) => void;
   applyTodayPlan: () => void;
   applyTodayPlanWithMeals: () => void;
   addFeaturedDishToPlan: () => void;
@@ -68,9 +72,33 @@ export function ProductStateProvider({ children }: { children: React.ReactNode }
       shoppingListReady,
       feedback,
       setPlanStatus: (key, next) => setPlanStatuses((prev) => ({ ...prev, [key]: next })),
+      setPlanMeal: (key, meal) =>
+        setPlanStatuses((prev) => ({
+          ...prev,
+          [key]: { ...prev[key], status: '已锁定', accent: 'ok', meal }
+        })),
       setWeeklyStatus: (key, next) => setWeeklyStatuses((prev) => ({ ...prev, [key]: next })),
+      setWeeklyMeal: (key, meal) =>
+        setWeeklyStatuses((prev) => ({
+          ...prev,
+          [key]: { status: '已锁定', accent: 'ok', meal }
+        })),
       toggleShoppingCheck: (key, next) =>
         setShoppingChecks((prev) => ({ ...prev, [key]: typeof next === 'boolean' ? next : !prev[key] })),
+      addShoppingItem: (label) => {
+        if (shoppingChecks[label]) return;
+        setShoppingChecks((prev) => ({ ...prev, [label]: false }));
+        setShoppingListReady(true);
+        setFeedback(`已添加「${label}」到采购清单`);
+      },
+      removeShoppingItem: (label) => {
+        setShoppingChecks((prev) => {
+          const next = { ...prev };
+          delete next[label];
+          return next;
+        });
+        setFeedback(`已删除「${label}」`);
+      },
       applyTodayPlan: () => {
         setPlanStatuses({
           '早餐模块': { status: '已锁定', accent: 'ok' },
