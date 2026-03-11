@@ -4,167 +4,187 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f7f3ee" />
-  <title>C-Ultra · 智能饮食计划</title>
+  <title>C-Ultra · 今日饮食规划</title>
   <style>
     :root{
-      --bg:#f6f2ec;--surface:#ffffffd9;--card:#fff;--text:#1f1a16;--muted:#7c7065;--line:#eadfce;
-      --pri:#c35a22;--pri2:#f29a4a;--ok:#3ca26d;--warn:#d48e2c;
-      --shadow:0 16px 30px rgba(62,35,14,.12);
+      --bg:#f7f3ee;--bg2:#fffaf4;--surface:rgba(255,255,255,.78);--surface2:rgba(255,255,255,.92);--line:rgba(108,73,36,.09);
+      --text:#1f1a17;--muted:#74695f;--muted2:#9f9387;--pri:#bb4d22;--pri2:#ff9648;--accent:#f2bc59;--ok:#35a56e;
+      --hero:radial-gradient(circle at 18% 18%, rgba(255,201,122,.48), transparent 33%),radial-gradient(circle at 85% 0%, rgba(187,77,34,.18), transparent 28%),linear-gradient(180deg,#fff8f0 0%, #f7f3ee 100%);
+      --card:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,248,240,.88));
+      --dish:linear-gradient(135deg,#2e2119 0%, #4f3526 100%);
+      --shadow:0 18px 42px rgba(77,46,20,.13);--shadow2:0 10px 26px rgba(77,46,20,.09);
+      --safe:calc(env(safe-area-inset-bottom) + 88px);
     }
     [data-theme="dark"]{
-      --bg:#101318;--surface:#171c24d9;--card:#1a1f27;--text:#edf1f8;--muted:#9ca7b6;--line:#2b3342;
-      --pri:#ff9351;--pri2:#ffc172;--ok:#57ce90;--warn:#f3b34c;
-      --shadow:0 16px 32px rgba(0,0,0,.36);
+      --bg:#101318;--bg2:#141922;--surface:rgba(26,31,40,.78);--surface2:rgba(24,29,37,.95);--line:rgba(255,255,255,.08);
+      --text:#eef2f8;--muted:#a7b0bc;--muted2:#8f97a3;--pri:#ff8f58;--pri2:#ffc070;--accent:#ffd66b;--ok:#52d291;
+      --hero:radial-gradient(circle at 18% 18%, rgba(255,178,77,.16), transparent 31%),radial-gradient(circle at 85% 0%, rgba(255,102,51,.16), transparent 28%),linear-gradient(180deg,#171b22 0%, #101318 100%);
+      --card:linear-gradient(180deg, rgba(29,33,42,.95), rgba(21,26,34,.9));
+      --dish:linear-gradient(135deg,#18120e 0%, #2e2118 100%);
+      --shadow:0 18px 42px rgba(0,0,0,.36);--shadow2:0 10px 26px rgba(0,0,0,.22);
     }
-    *{box-sizing:border-box} html,body{margin:0}
-    body{font-family:Inter,"PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--text);transition:.25s}
-    .app{max-width:430px;margin:0 auto;padding:16px 14px 110px}
-    .card{background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
-    .hero{padding:18px}
-    .top{display:flex;justify-content:space-between;align-items:center}
-    .brand{display:flex;gap:10px;align-items:center}
-    .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;color:#fff;font-weight:800}
-    h1{margin:0;font-size:16px} .sub{margin:2px 0 0;color:var(--muted);font-size:12px}
-    .theme{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-    .hero h2{font-size:30px;line-height:1.03;letter-spacing:-.03em;margin:14px 0 8px}
-    .hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-    .actions{display:flex;gap:8px;margin-top:14px}
-    button{font:inherit;cursor:pointer}
-    .btn{border:0;border-radius:14px;padding:11px 12px;font-weight:700}
-    .btn.pri{color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2))}
-    .btn.sec{background:var(--card);color:var(--text);border:1px solid var(--line)}
+    *{box-sizing:border-box} html,body{margin:0} body{font-family:Inter,"PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--text);transition:.25s}
+    body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(4px);pointer-events:none;z-index:0}
+    body::before{width:180px;height:180px;top:70px;right:-40px;background:rgba(255,154,86,.16)} body::after{width:160px;height:160px;left:-40px;bottom:120px;background:rgba(242,188,89,.12)}
+    .app{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:16px 14px var(--safe)}
+    .hero,.card,.reminder,.bottom-nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .hero{padding:18px;border-radius:32px;background:var(--hero);box-shadow:var(--shadow);overflow:hidden}
+    .topbar,.stats-grid,.actions-grid,.bottom-nav,.weekly-grid{display:grid}
+    .topbar{grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:16px}
+    .brand{display:flex;gap:11px;align-items:center}.badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 12px 20px rgba(187,77,34,.24)}
+    .brand h1{margin:0;font-size:1.04rem}.brand p,.muted,.subtle{margin:0;color:var(--muted);font-size:.8rem}
+    .theme{position:relative;width:50px;height:50px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);cursor:pointer}
+    .date-pill{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.42);font-size:.78rem;color:var(--muted);margin-bottom:12px}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:14px;align-items:stretch}
+    .hero-copy h2{margin:0;font-size:2rem;line-height:1.02;letter-spacing:-.04em}.hero-copy p{margin:10px 0 14px;color:var(--muted);font-size:.93rem;line-height:1.55;max-width:26ch}
+    .eyebrow{margin:0 0 8px;font-size:.75rem;font-weight:800;letter-spacing:.08em;color:var(--pri);text-transform:uppercase}
+    .hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .btn{position:relative;overflow:hidden;border:0;border-radius:15px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;transition:.18s}
+    .btn:active,.quick:active,.nav-item:active,.theme:active{transform:scale(.97)}
+    .btn-pri{color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 12px 22px rgba(187,77,34,.24)} .btn-sec{color:var(--text);background:var(--surface);border:1px solid var(--line)}
+    .hero-note{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.44);font-size:.82rem}
+    .planner{padding:14px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow2);display:flex;flex-direction:column;justify-content:space-between}
+    .planner-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.planner-top span{font-size:.76rem;color:var(--muted)}
+    .ring{width:132px;height:132px;margin:2px auto 12px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pri) 0 calc(var(--p)*1%), rgba(0,0,0,.08) 0 100%);position:relative}
+    .ring::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--surface2);border:1px solid var(--line)}
+    .ring-core{position:relative;z-index:1;text-align:center}.ring-core strong{display:block;font-size:1.55rem;letter-spacing:-.04em}.ring-core span{font-size:.76rem;color:var(--muted)}
+    .mini-item{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)} .mini-item:first-of-type{border-top:0}.mini-item b{font-size:.84rem}.mini-item small{display:block;color:var(--muted);margin-top:3px}
 
-    .section{margin-top:12px}
-    .head{display:flex;justify-content:space-between;align-items:end;margin:4px 4px 10px}
-    .head h3{margin:0;font-size:18px}
-    .head span{font-size:12px;color:var(--muted)}
+    .section{margin-top:12px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:4px 4px 10px}.section-head h3{margin:0;font-size:1.05rem}
+    .stats-grid{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow2)} .stat b{display:block;font-size:1.3rem;letter-spacing:-.04em;margin-bottom:4px}.stat small{display:block;color:var(--muted);font-size:.74rem}.trend{display:inline-flex;margin-top:9px;padding:5px 8px;border-radius:999px;background:rgba(82,210,145,.12);color:var(--ok);font-size:.69rem;font-weight:700}
 
-    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .metric{padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
-    .metric b{font-size:20px} .metric small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .actions-grid{grid-template-columns:repeat(2,1fr);gap:8px}.quick{padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow2);cursor:pointer;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}.pill{display:inline-flex;align-self:flex-start;padding:5px 9px;border-radius:999px;font-size:.7rem;font-weight:700;color:var(--pri);background:rgba(255,150,72,.12)} .quick b{font-size:.95rem}.quick p{margin:6px 0 0;color:var(--muted);font-size:.78rem;line-height:1.45}
 
-    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-    .qa{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);min-height:102px}
-    .qa b{display:block;margin-top:6px} .qa p{margin:6px 0 0;font-size:12px;color:var(--muted)}
+    .reminder{display:flex;gap:10px;align-items:center;padding:13px 14px;border-radius:18px;background:linear-gradient(135deg, rgba(82,210,145,.13), rgba(242,188,89,.12));border:1px solid rgba(82,210,145,.22);box-shadow:var(--shadow2)} .dot{width:11px;height:11px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(82,210,145,.3);animation:pulse 2.2s infinite} .reminder strong{display:block;font-size:.93rem}.reminder p{margin:2px 0 0;font-size:.8rem;color:var(--muted);line-height:1.45}
 
-    .dish{padding:14px;background:linear-gradient(135deg,#2c2019,#513426);color:#fff;border-radius:18px}
-    .dish h4{margin:8px 0 6px;font-size:22px}
-    .dish p{margin:0;color:#f4e8dfcc;font-size:13px;line-height:1.45}
-    .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-    .chip{font-size:11px;padding:5px 8px;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff22}
+    .featured{padding:16px;border-radius:26px;background:var(--dish);color:#fff8f1;box-shadow:0 18px 38px rgba(43,24,14,.28);position:relative;overflow:hidden}.featured::before{content:"";position:absolute;inset:-20% auto auto -10%;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle, rgba(255,198,98,.22), transparent 60%)}
+    .dish-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.dish-head h4{margin:10px 0 6px;font-size:1.32rem}.dish-head p{margin:0;color:#fff2e6bb;font-size:.86rem;line-height:1.45}.dish-tag{display:inline-flex;padding:7px 10px;border-radius:999px;font-size:.7rem;font-weight:800;background:linear-gradient(135deg,#ffd668,#ffb14d);color:#452816}
+    .dish-art{height:150px;border-radius:22px;margin:12px 0 14px;background:radial-gradient(circle at 50% 55%, #f8d480 0 15%, transparent 16%),radial-gradient(circle at 36% 46%, #d6522b 0 6%, transparent 6.5%),radial-gradient(circle at 62% 39%, #88c76b 0 5%, transparent 5.5%),radial-gradient(circle at 58% 55%, #f2ba57 0 24%, #eb9540 27%, transparent 34%),radial-gradient(circle at 50% 58%, #f1e1cb 0 41%, #d3b495 42%, #926748 49%, transparent 50%),linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0));box-shadow:inset 0 18px 30px rgba(255,255,255,.06)}
+    .dish-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.dish-metrics div{padding:10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);text-align:center}.dish-metrics b{display:block}.dish-metrics span{font-size:.72rem;color:#fff2e0b5}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.chip{padding:7px 10px;border-radius:999px;font-size:.74rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.08)}
+    .featured-foot{display:flex;gap:8px}.save{width:52px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.08);color:#fff}
 
-    .week{padding:14px}
-    .week-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
-    .week-item:last-child{border-bottom:0}
-    .wk{font-size:12px;color:var(--muted)} .tag{font-size:11px;padding:4px 8px;border-radius:999px;background:#3ca26d22;color:var(--ok);border:1px solid #3ca26d44}
+    .weekly-grid{grid-template-columns:1fr 1fr;gap:8px}.week-card,.list-card{padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow2)} .week-item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)} .week-item:last-child{border-bottom:0}.week-item b{font-size:.86rem}.week-item span{font-size:.74rem;color:var(--muted)} .label{padding:4px 8px;border-radius:999px;font-size:.68rem;font-weight:700;background:rgba(82,210,145,.12);color:var(--ok)}
+    .check{display:flex;gap:8px;align-items:center;padding:8px 0;font-size:.82rem} .check input{accent-color:var(--pri)}
+    .trust{padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow2)} .trust ul{margin:0;padding-left:18px}.trust li{margin:8px 0;color:var(--muted);font-size:.82rem;line-height:1.5}
 
-    .todo{padding:14px}
-    .todo-row{display:flex;align-items:center;gap:8px;padding:7px 0}
-    .todo-row input{accent-color:var(--pri)}
-    .reminder{margin-top:8px;padding:10px 12px;border-radius:12px;background:#f3b34c22;border:1px solid #f3b34c55;color:var(--warn);font-size:12px}
-
-    .trust{padding:14px}
-    .trust ul{margin:0;padding-left:18px} .trust li{margin:7px 0;color:var(--muted);font-size:13px}
-
-    .nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(430px,calc(100% - 14px));padding:8px;border-radius:18px;border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(12px);display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-    .nav button{border:0;background:transparent;color:var(--muted);padding:8px 0;border-radius:12px;font-size:12px}
-    .nav button.on{background:var(--card);color:var(--pri);font-weight:700}
-
-    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#111c;color:#fff;padding:9px 12px;border-radius:10px;font-size:12px;opacity:0;transition:.2s}
-    .toast.show{opacity:1}
+    .bottom-wrap{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(430px,calc(100% - 14px));z-index:20}.bottom-nav{grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.12)} .nav-item{border:0;background:transparent;color:var(--muted);padding:10px 0;border-radius:14px;font-size:.75rem;cursor:pointer}.nav-item.on{background:var(--surface2);color:var(--pri);font-weight:800}
+    .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(8px);background:rgba(17,20,26,.92);color:#fff;padding:10px 13px;border-radius:12px;font-size:.78rem;opacity:0;transition:.2s;z-index:30}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .ripple{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;background:rgba(255,255,255,.36);animation:ripple .7s ease-out forwards}
+    @keyframes ripple{from{width:0;height:0;opacity:.8}to{width:240px;height:240px;opacity:0}} @keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 0 10px rgba(82,210,145,0)}}
   </style>
 </head>
 <body>
   <main class="app">
-    <section class="card hero">
-      <div class="top">
-        <div class="brand"><div class="logo">C</div><div><h1>C-Ultra</h1><div class="sub">真实可执行的家庭饮食产品页</div></div></div>
-        <button class="theme" id="themeBtn">🌗</button>
+    <section class="hero">
+      <div class="topbar">
+        <div class="brand"><div class="badge">C</div><div><h1>C-Ultra</h1><p>高级饮食计划台</p></div></div>
+        <button class="theme tap" id="themeBtn" aria-label="切换主题">🌗</button>
       </div>
-      <h2>今天吃什么，<br>现在就能定下来</h2>
-      <p>围绕「今天可执行」设计：给你清晰的三餐建议、备餐动作、购物提醒和每周计划预览，而不是只展示概念视觉。</p>
-      <div class="actions">
-        <button class="btn pri tap" data-msg="已生成今天三餐方案">一键生成今日方案</button>
-        <button class="btn sec tap" data-msg="已打开周计划编辑">查看周计划</button>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="head"><h3>Today Dashboard</h3><span>11:30 更新</span></div>
-      <div class="grid3">
-        <article class="metric card"><b>3</b><small>已计划餐次</small></article>
-        <article class="metric card"><b>1</b><small>已完成</small></article>
-        <article class="metric card"><b>2</b><small>待决定</small></article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="head"><h3>快捷操作</h3><span>高频任务</span></div>
-      <div class="grid2">
-        <article class="qa card tap" data-msg="已切换为低油晚餐方案"><b>🍲 换晚餐方案</b><p>按活动量自动替换，更轻盈但不空腹。</p></article>
-        <article class="qa card tap" data-msg="采购清单已生成 12 项"><b>🛒 生成采购单</b><p>按本周菜单汇总食材，去重并分区。</p></article>
-        <article class="qa card tap" data-msg="已安排训练日恢复餐"><b>🏃 训练日模式</b><p>提高蛋白与恢复碳水，控制总油脂。</p></article>
-        <article class="qa card tap" data-msg="已添加 15:30 加餐提醒"><b>⏰ 添加加餐提醒</b><p>避免下午能量下滑，稳定晚餐食量。</p></article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="head"><h3>推荐菜</h3><span>可直接进计划</span></div>
-      <article class="dish">
-        <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
-          <div><small style="opacity:.72">主推荐</small><h4>低脂麻婆豆腐碗</h4></div>
-          <b style="font-size:22px">4.9</b>
+      <div class="date-pill"><span>今日计划</span><strong id="todayLabel">星期三 · 3月11日</strong></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">营养更精准 · 决策更轻松</p>
+          <h2>让每一餐<br>都有把握</h2>
+          <p>保留上一版的一眼直观感：先看到今天热量、蛋白与完成度，再进入周计划、采购和提醒这些真实产品模块。</p>
+          <div class="hero-actions">
+            <button class="btn btn-pri tap" data-msg="已生成今日三餐草案">立即规划</button>
+            <button class="btn btn-sec tap" data-msg="已打开周计划">查看周计划</button>
+          </div>
+          <div class="hero-note">✨ 今日推荐：晚餐偏轻盈，适合少油高纤组合</div>
         </div>
-        <p>保留川味层次，优化油盐比例，配糙米饭+时蔬。适合工作日晚餐，15-18 分钟可完成。</p>
-        <div class="chips"><span class="chip">426 kcal</span><span class="chip">蛋白 28g</span><span class="chip">备餐 16min</span></div>
-        <button class="btn pri tap" data-msg="已加入今日菜单" style="width:100%">加入今日菜单</button>
+        <div class="planner">
+          <div class="planner-top"><span>每日完成度</span><strong style="font-size:.84rem">Ultra Mode</strong></div>
+          <div class="ring" id="ring" style="--p:78"><div class="ring-core"><strong id="ringValue">78%</strong><span>平衡摄入</span></div></div>
+          <div class="mini-item"><div><b>早餐 · 南瓜小米粥</b><small>轻暖开胃，补足早间碳水</small></div><strong style="font-size:.8rem">08:00</strong></div>
+          <div class="mini-item"><div><b>午餐 · 宫保鸡丁配杂粮饭</b><small>优先蛋白与稳定饱腹感</small></div><strong style="font-size:.8rem">12:30</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h3>仪表盘</h3><div class="subtle">今天的关键饮食指标</div></div><span class="subtle">实时更新</span></div>
+      <div class="stats-grid">
+        <article class="stat"><b data-count="1860">1860</b><small>今日目标 kcal</small><div class="trend">↑ 4% 更稳</div></article>
+        <article class="stat"><b data-count="92">92g</b><small>蛋白质已规划</small><div class="trend">↑ 12% 提升</div></article>
+        <article class="stat"><b data-count="2.1">2.1L</b><small>建议饮水量</small><div class="trend">↑ 8% 充足</div></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h3>快捷操作</h3><div class="subtle">一键进入高频任务</div></div></div>
+      <div class="actions-grid">
+        <article class="quick tap" data-msg="晚餐方案已替换为低油版"><span class="pill">智能推荐</span><div><b>替换晚餐</b><p>按活动量自动换成更轻盈组合。</p></div></article>
+        <article class="quick tap" data-msg="采购单已生成 12 项"><span class="pill">备餐效率</span><div><b>生成采购单</b><p>按本周菜单汇总食材并自动去重。</p></div></article>
+        <article class="quick tap" data-msg="训练日恢复餐已切换"><span class="pill">训练日</span><div><b>恢复餐模式</b><p>提高蛋白与恢复碳水，控制油脂。</p></div></article>
+        <article class="quick tap" data-msg="15:30 加餐提醒已创建"><span class="pill">节律管理</span><div><b>添加加餐提醒</b><p>避免下午能量下滑，稳定晚餐食量。</p></div></article>
+      </div>
+    </section>
+
+    <section class="section"><div class="reminder tap" data-msg="已确认今晚 18:20 再次提醒"><div class="dot"></div><div><strong>晚餐提醒已启动</strong><p>建议在 <b>19:10</b> 前完成进食，今晚目标为 <b>低油高纤</b>。</p></div></div></section>
+
+    <section class="section">
+      <div class="section-head"><div><h3>本周主打</h3><div class="subtle">保留上一版高级感的主推荐卡</div></div><span class="subtle">可直接进计划</span></div>
+      <article class="featured">
+        <div class="dish-head">
+          <div><span class="dish-tag">FEATURED DISH</span><h4>低脂麻婆豆腐碗</h4><p>保留川味灵魂，优化油盐比例，搭配糙米饭与时蔬，满足感和清爽度同时在线。</p></div>
+          <div style="text-align:right;min-width:66px"><div style="font-size:.76rem;color:#fff0e1aa;margin-bottom:6px">推荐指数</div><div style="font-size:1.2rem;font-weight:800">4.9</div></div>
+        </div>
+        <div class="dish-art" aria-hidden="true"></div>
+        <div class="dish-metrics"><div><b>426</b><span>kcal</span></div><div><b>28g</b><span>蛋白质</span></div><div><b>16min</b><span>备餐时间</span></div></div>
+        <div class="chips"><span class="chip">北豆腐</span><span class="chip">牛肉末</span><span class="chip">青蒜</span><span class="chip">糙米饭</span><span class="chip">西兰花</span></div>
+        <div class="featured-foot"><button class="btn btn-pri tap" style="flex:1" data-msg="已加入今日菜单">加入今日菜单</button><button class="save tap" data-msg="已收藏本周主打">♡</button></div>
       </article>
     </section>
 
     <section class="section">
-      <div class="head"><h3>每周计划预览</h3><span>真实排期</span></div>
-      <div class="week card">
-        <div class="week-item"><div><b>周三 晚餐</b><div class="wk">番茄牛腩 + 青菜豆腐汤</div></div><span class="tag">已锁定</span></div>
-        <div class="week-item"><div><b>周四 午餐</b><div class="wk">蒜香鸡胸 + 藜麦沙拉</div></div><span class="tag" style="background:#c35a2222;border-color:#c35a2244;color:var(--pri)">待确认</span></div>
-        <div class="week-item"><div><b>周五 晚餐</b><div class="wk">家常鱼片 + 菌菇时蔬</div></div><span class="tag">已锁定</span></div>
+      <div class="section-head"><div><h3>真实产品模块</h3><div class="subtle">补上周计划与清单，不破坏整体美感</div></div></div>
+      <div class="weekly-grid">
+        <article class="week-card">
+          <div style="font-weight:800;margin-bottom:6px">每周计划预览</div>
+          <div class="week-item"><div><b>周三 晚餐</b><span>番茄牛腩 + 青菜豆腐汤</span></div><span class="label">已锁定</span></div>
+          <div class="week-item"><div><b>周四 午餐</b><span>蒜香鸡胸 + 藜麦沙拉</span></div><span class="label" style="background:rgba(255,150,72,.12);color:var(--pri)">待确认</span></div>
+          <div class="week-item"><div><b>周五 晚餐</b><span>家常鱼片 + 菌菇时蔬</span></div><span class="label">已锁定</span></div>
+        </article>
+        <article class="list-card">
+          <div style="font-weight:800;margin-bottom:6px">购物清单</div>
+          <label class="check"><input type="checkbox" checked> 北豆腐 2 盒</label>
+          <label class="check"><input type="checkbox"> 牛肉末 300g</label>
+          <label class="check"><input type="checkbox"> 小番茄 1 盒</label>
+          <label class="check"><input type="checkbox"> 西兰花 2 颗</label>
+          <div style="margin-top:6px;font-size:.76rem;color:var(--muted)">还差 3 项，建议今晚回家前采购。</div>
+        </article>
       </div>
     </section>
 
     <section class="section">
-      <div class="head"><h3>购物清单 & 提醒</h3><span>可执行动作</span></div>
-      <div class="todo card">
-        <label class="todo-row"><input type="checkbox" checked>北豆腐 2 盒</label>
-        <label class="todo-row"><input type="checkbox">牛肉末 300g</label>
-        <label class="todo-row"><input type="checkbox">小番茄 1 盒</label>
-        <label class="todo-row"><input type="checkbox">西兰花 2 颗</label>
-        <div class="reminder">提醒：今晚 19:10 前完成晚餐，系统将于 18:20 再次提醒你开始备餐。</div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="head"><h3>为什么这个方案更靠谱</h3><span>产品能力</span></div>
-      <div class="trust card">
+      <div class="trust">
+        <div style="font-weight:800;margin-bottom:6px">这一版为什么更平衡</div>
         <ul>
-          <li>不是“炫 UI”页面：每个模块都对应真实产品动作（计划、采购、提醒、执行）。</li>
-          <li>围绕「今天能做」的信息架构，减少用户决策负担。</li>
-          <li>可直接映射业务字段：餐次状态、周计划条目、清单项、提醒策略。</li>
+          <li>保留上一版更直观的指标卡和圆形完成度图。</li>
+          <li>把周计划、购物清单、提醒作为下半屏补充，而不是喧宾夺主。</li>
+          <li>既像真实产品页，也保住了第一眼的高级感和识别度。</li>
         </ul>
       </div>
     </section>
   </main>
 
-  <nav class="nav">
-    <button class="on">首页</button><button>计划</button><button>发现</button><button>我的</button>
-  </nav>
-
+  <div class="bottom-wrap"><nav class="bottom-nav"><button class="nav-item on">首页</button><button class="nav-item">计划</button><button class="nav-item">发现</button><button class="nav-item">我的</button></nav></div>
   <div class="toast" id="toast"></div>
 
   <script>
-    const root=document.documentElement, key='cultra_theme', t=document.getElementById('toast');
+    const root=document.documentElement, key='cultra_theme', toast=document.getElementById('toast');
     const saved=localStorage.getItem(key); if(saved) root.setAttribute('data-theme',saved);
-    document.getElementById('themeBtn').onclick=()=>{const n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);localStorage.setItem(key,n);show(n==='dark'?'深色模式已开启':'浅色模式已开启')};
-    document.querySelectorAll('.tap').forEach(el=>el.onclick=()=>show(el.dataset.msg||'已处理'));
-    function show(msg){t.textContent=msg;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),1500)}
+    const meta=document.querySelector('meta[name="theme-color"]');
+    function syncMeta(){meta&&meta.setAttribute('content', root.getAttribute('data-theme')==='dark'?'#101318':'#f7f3ee')}
+    syncMeta();
+    document.getElementById('themeBtn').onclick=(e)=>{ripple(e.currentTarget,e);const next=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',next);localStorage.setItem(key,next);syncMeta();show(next==='dark'?'深色模式已开启':'浅色模式已开启')};
+    document.querySelectorAll('.tap').forEach(el=>el.addEventListener('click',e=>{ripple(el,e); if(el.dataset.msg) show(el.dataset.msg)}));
+    function ripple(el,e){const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';el.appendChild(s);s.addEventListener('animationend',()=>s.remove())}
+    function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(window.__t);window.__t=setTimeout(()=>toast.classList.remove('show'),1500)}
+    const weekdays=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'],now=new Date();
+    document.getElementById('todayLabel').textContent=`${weekdays[now.getDay()]} · ${now.getMonth()+1}月${now.getDate()}日`;
+    document.querySelectorAll('[data-count]').forEach(node=>{const target=parseFloat(node.dataset.count), decimal=String(node.dataset.count).includes('.'); let cur=0; const suffix=node.textContent.replace(String(target),'')||''; const step=target/24; const t=setInterval(()=>{cur+=step; if(cur>=target){cur=target; clearInterval(t)} node.textContent=(decimal?cur.toFixed(1):Math.round(cur))+suffix},24)});
   </script>
 </body>
 </html>
