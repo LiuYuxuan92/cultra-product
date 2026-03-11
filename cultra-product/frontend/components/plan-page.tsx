@@ -1,12 +1,16 @@
+'use client';
+
+import { useProductState } from '@/components/product-state/product-state-provider';
+import { StatusSelect } from '@/components/product-state/status-select';
 import { ProductPageShell } from '@/components/product-page-shell';
 import { SectionHeader } from '@/components/section-header';
 import { MetricCards } from '@/components/ui/metric-cards';
 import { QuickActionGrid } from '@/components/ui/quick-action-grid';
-import { StatusBadge } from '@/components/ui/status-badge';
 import { getPlanData } from '@/services/mock/plan';
 
 export function PlanPage() {
   const planData = getPlanData();
+  const { planStatuses, setPlanStatus } = useProductState();
 
   return (
     <ProductPageShell
@@ -45,14 +49,16 @@ export function PlanPage() {
       <section className="sectionBlock">
         <SectionHeader title="餐次模块" subtitle="按执行顺序拆分，而不是只看菜名" />
         <div className="stackGrid">
-          {planData.mealBlocks.map((block) => (
+          {planData.mealBlocks.map((block) => {
+            const current = planStatuses[block.title] ?? { status: block.status, accent: block.accent };
+            return (
             <article key={block.title} className="simpleCard planCard">
               <div className="listItem planCardHead">
                 <div>
                   <b>{block.title}</b>
                   <span>{block.desc}</span>
                 </div>
-                <StatusBadge accent={block.accent}>{block.status}</StatusBadge>
+                <StatusSelect value={current} onChange={(next) => setPlanStatus(block.title, next)} />
               </div>
               <div className="detailList">
                 {block.items.map((item) => (
@@ -63,7 +69,7 @@ export function PlanPage() {
                 ))}
               </div>
             </article>
-          ))}
+          );})}
         </div>
       </section>
 

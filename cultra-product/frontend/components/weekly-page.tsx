@@ -1,12 +1,16 @@
+'use client';
+
+import { useProductState } from '@/components/product-state/product-state-provider';
+import { StatusSelect } from '@/components/product-state/status-select';
 import { ProductPageShell } from '@/components/product-page-shell';
 import { SectionHeader } from '@/components/section-header';
 import { MetricCards } from '@/components/ui/metric-cards';
 import { QuickActionGrid } from '@/components/ui/quick-action-grid';
-import { StatusBadge } from '@/components/ui/status-badge';
 import { getWeeklyData } from '@/services/mock/weekly';
 
 export function WeeklyPage() {
   const weeklyData = getWeeklyData();
+  const { weeklyStatuses, setWeeklyStatus } = useProductState();
 
   return (
     <ProductPageShell
@@ -45,14 +49,16 @@ export function WeeklyPage() {
       <section className="sectionBlock">
         <SectionHeader title="七天总览" subtitle="每天都有主题和可执行菜单" />
         <div className="stackGrid">
-          {weeklyData.days.map((day) => (
+          {weeklyData.days.map((day) => {
+            const current = weeklyStatuses[day.day] ?? { status: day.status, accent: day.accent };
+            return (
             <article key={day.day} className="simpleCard dayCard">
               <div className="listItem dayCardHead">
                 <div>
                   <b>{day.day}</b>
                   <span>{day.theme}</span>
                 </div>
-                <StatusBadge accent={day.accent}>{day.status}</StatusBadge>
+                <StatusSelect value={current} onChange={(next) => setWeeklyStatus(day.day, next)} />
               </div>
               <div className="dayMeals">
                 {day.meals.map((meal) => (
@@ -63,7 +69,7 @@ export function WeeklyPage() {
                 ))}
               </div>
             </article>
-          ))}
+          );})}
         </div>
       </section>
 
@@ -76,7 +82,7 @@ export function WeeklyPage() {
                 <b>{item.title}</b>
                 <span>{item.desc}</span>
               </div>
-              <StatusBadge accent={item.accent}>{item.status}</StatusBadge>
+              <StatusSelect value={{ status: item.status, accent: item.accent }} onChange={() => undefined} />
             </div>
           ))}
         </article>

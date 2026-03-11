@@ -1,3 +1,6 @@
+'use client';
+
+import { useProductState } from '@/components/product-state/product-state-provider';
 import { ProductPageShell } from '@/components/product-page-shell';
 import { SectionHeader } from '@/components/section-header';
 import { MetricCards } from '@/components/ui/metric-cards';
@@ -6,6 +9,7 @@ import { getShoppingData } from '@/services/mock/shopping';
 
 export function ShoppingPage() {
   const shoppingData = getShoppingData();
+  const { shoppingChecks, toggleShoppingCheck } = useProductState();
 
   return (
     <ProductPageShell
@@ -48,12 +52,14 @@ export function ShoppingPage() {
             <article key={group.title} className="simpleCard shoppingGroupCard">
               <div className="cardTitle">{group.title}</div>
               <p className="groupDesc">{group.desc}</p>
-              {group.items.map((item) => (
+              {group.items.map((item) => {
+                const checked = shoppingChecks[item.label] ?? item.checked;
+                return (
                 <label key={item.label} className="checkRow shoppingCheckRow">
-                  <input type="checkbox" defaultChecked={item.checked} />
+                  <input type="checkbox" checked={checked} onChange={(e) => toggleShoppingCheck(item.label, e.target.checked)} />
                   <span>{item.label}</span>
                 </label>
-              ))}
+              );})}
             </article>
           ))}
         </div>

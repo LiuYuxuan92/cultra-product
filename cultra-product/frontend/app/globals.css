@@ -554,6 +554,21 @@ p {
   color: var(--primary);
 }
 
+.statusSelectWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusSelect {
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: .72rem;
+}
+
 .checkRow {
   display: flex;
   gap: 8px;
