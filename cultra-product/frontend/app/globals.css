@@ -316,7 +316,7 @@ p {
 .sectionHead {
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: flex-end;
   margin: 4px 4px 10px;
 }
 
@@ -610,11 +610,132 @@ p {
   font-weight: 800;
 }
 
+.navLink {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btnLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.pageHeroPanel {
+  padding-bottom: 16px;
+}
+
+.pageAsideCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.asideSubtitle {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.stackGrid {
+  display: grid;
+  gap: 8px;
+}
+
+.planCard,
+.dayCard,
+.shoppingGroupCard {
+  padding-top: 12px;
+}
+
+.planCardHead,
+.dayCardHead,
+.cadenceRow {
+  align-items: flex-start;
+}
+
+.detailList,
+.dayMeals,
+.macroTable {
+  display: grid;
+  gap: 8px;
+}
+
+.detailList {
+  margin-top: 10px;
+}
+
+.detailRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.detailDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.macroRow {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.macroRow:last-child {
+  border-bottom: 0;
+}
+
+.macroRow b,
+.groupDesc {
+  display: block;
+}
+
+.macroRow span,
+.groupDesc {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.macroRow p {
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.planArt {
+  background: radial-gradient(circle at 50% 52%, #f6cf78 0 18%, transparent 18.5%), radial-gradient(circle at 38% 42%, #d84d2c 0 5%, transparent 5.5%), radial-gradient(circle at 63% 44%, #8cc46a 0 6%, transparent 6.5%), radial-gradient(circle at 50% 58%, #d66f3c 0 30%, #9a4a2b 33%, transparent 39%), radial-gradient(circle at 50% 60%, #f3e4cd 0 42%, #d1b291 43%, #94684a 50%, transparent 51%), linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0));
+}
+
+.shoppingCheckRow {
+  padding: 10px 0;
+}
+
+.groupDesc {
+  margin: 0 0 6px;
+  line-height: 1.45;
+}
+
 @media (max-width: 380px) {
   .heroGrid,
   .weeklyGrid,
   .statsGrid,
   .actionsGrid {
     grid-template-columns: 1fr;
+  }
+
+  .macroRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
 }
