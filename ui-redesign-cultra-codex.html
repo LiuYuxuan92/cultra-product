@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f3ee" />
+  <title>C-Ultra · 智能饮食计划</title>
+  <style>
+    :root{
+      --bg:#f6f2ec;--surface:#ffffffd9;--card:#fff;--text:#1f1a16;--muted:#7c7065;--line:#eadfce;
+      --pri:#c35a22;--pri2:#f29a4a;--ok:#3ca26d;--warn:#d48e2c;
+      --shadow:0 16px 30px rgba(62,35,14,.12);
+    }
+    [data-theme="dark"]{
+      --bg:#101318;--surface:#171c24d9;--card:#1a1f27;--text:#edf1f8;--muted:#9ca7b6;--line:#2b3342;
+      --pri:#ff9351;--pri2:#ffc172;--ok:#57ce90;--warn:#f3b34c;
+      --shadow:0 16px 32px rgba(0,0,0,.36);
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{font-family:Inter,"PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--text);transition:.25s}
+    .app{max-width:430px;margin:0 auto;padding:16px 14px 110px}
+    .card{background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+    .hero{padding:18px}
+    .top{display:flex;justify-content:space-between;align-items:center}
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;color:#fff;font-weight:800}
+    h1{margin:0;font-size:16px} .sub{margin:2px 0 0;color:var(--muted);font-size:12px}
+    .theme{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+    .hero h2{font-size:30px;line-height:1.03;letter-spacing:-.03em;margin:14px 0 8px}
+    .hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+    .actions{display:flex;gap:8px;margin-top:14px}
+    button{font:inherit;cursor:pointer}
+    .btn{border:0;border-radius:14px;padding:11px 12px;font-weight:700}
+    .btn.pri{color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2))}
+    .btn.sec{background:var(--card);color:var(--text);border:1px solid var(--line)}
+
+    .section{margin-top:12px}
+    .head{display:flex;justify-content:space-between;align-items:end;margin:4px 4px 10px}
+    .head h3{margin:0;font-size:18px}
+    .head span{font-size:12px;color:var(--muted)}
+
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .metric{padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+    .metric b{font-size:20px} .metric small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+
+    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .qa{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);min-height:102px}
+    .qa b{display:block;margin-top:6px} .qa p{margin:6px 0 0;font-size:12px;color:var(--muted)}
+
+    .dish{padding:14px;background:linear-gradient(135deg,#2c2019,#513426);color:#fff;border-radius:18px}
+    .dish h4{margin:8px 0 6px;font-size:22px}
+    .dish p{margin:0;color:#f4e8dfcc;font-size:13px;line-height:1.45}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+    .chip{font-size:11px;padding:5px 8px;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff22}
+
+    .week{padding:14px}
+    .week-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+    .week-item:last-child{border-bottom:0}
+    .wk{font-size:12px;color:var(--muted)} .tag{font-size:11px;padding:4px 8px;border-radius:999px;background:#3ca26d22;color:var(--ok);border:1px solid #3ca26d44}
+
+    .todo{padding:14px}
+    .todo-row{display:flex;align-items:center;gap:8px;padding:7px 0}
+    .todo-row input{accent-color:var(--pri)}
+    .reminder{margin-top:8px;padding:10px 12px;border-radius:12px;background:#f3b34c22;border:1px solid #f3b34c55;color:var(--warn);font-size:12px}
+
+    .trust{padding:14px}
+    .trust ul{margin:0;padding-left:18px} .trust li{margin:7px 0;color:var(--muted);font-size:13px}
+
+    .nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(430px,calc(100% - 14px));padding:8px;border-radius:18px;border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(12px);display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .nav button{border:0;background:transparent;color:var(--muted);padding:8px 0;border-radius:12px;font-size:12px}
+    .nav button.on{background:var(--card);color:var(--pri);font-weight:700}
+
+    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#111c;color:#fff;padding:9px 12px;border-radius:10px;font-size:12px;opacity:0;transition:.2s}
+    .toast.show{opacity:1}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="card hero">
+      <div class="top">
+        <div class="brand"><div class="logo">C</div><div><h1>C-Ultra</h1><div class="sub">真实可执行的家庭饮食产品页</div></div></div>
+        <button class="theme" id="themeBtn">🌗</button>
+      </div>
+      <h2>今天吃什么，<br>现在就能定下来</h2>
+      <p>围绕「今天可执行」设计：给你清晰的三餐建议、备餐动作、购物提醒和每周计划预览，而不是只展示概念视觉。</p>
+      <div class="actions">
+        <button class="btn pri tap" data-msg="已生成今天三餐方案">一键生成今日方案</button>
+        <button class="btn sec tap" data-msg="已打开周计划编辑">查看周计划</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="head"><h3>Today Dashboard</h3><span>11:30 更新</span></div>
+      <div class="grid3">
+        <article class="metric card"><b>3</b><small>已计划餐次</small></article>
+        <article class="metric card"><b>1</b><small>已完成</small></article>
+        <article class="metric card"><b>2</b><small>待决定</small></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="head"><h3>快捷操作</h3><span>高频任务</span></div>
+      <div class="grid2">
+        <article class="qa card tap" data-msg="已切换为低油晚餐方案"><b>🍲 换晚餐方案</b><p>按活动量自动替换，更轻盈但不空腹。</p></article>
+        <article class="qa card tap" data-msg="采购清单已生成 12 项"><b>🛒 生成采购单</b><p>按本周菜单汇总食材，去重并分区。</p></article>
+        <article class="qa card tap" data-msg="已安排训练日恢复餐"><b>🏃 训练日模式</b><p>提高蛋白与恢复碳水，控制总油脂。</p></article>
+        <article class="qa card tap" data-msg="已添加 15:30 加餐提醒"><b>⏰ 添加加餐提醒</b><p>避免下午能量下滑，稳定晚餐食量。</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="head"><h3>推荐菜</h3><span>可直接进计划</span></div>
+      <article class="dish">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+          <div><small style="opacity:.72">主推荐</small><h4>低脂麻婆豆腐碗</h4></div>
+          <b style="font-size:22px">4.9</b>
+        </div>
+        <p>保留川味层次，优化油盐比例，配糙米饭+时蔬。适合工作日晚餐，15-18 分钟可完成。</p>
+        <div class="chips"><span class="chip">426 kcal</span><span class="chip">蛋白 28g</span><span class="chip">备餐 16min</span></div>
+        <button class="btn pri tap" data-msg="已加入今日菜单" style="width:100%">加入今日菜单</button>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="head"><h3>每周计划预览</h3><span>真实排期</span></div>
+      <div class="week card">
+        <div class="week-item"><div><b>周三 晚餐</b><div class="wk">番茄牛腩 + 青菜豆腐汤</div></div><span class="tag">已锁定</span></div>
+        <div class="week-item"><div><b>周四 午餐</b><div class="wk">蒜香鸡胸 + 藜麦沙拉</div></div><span class="tag" style="background:#c35a2222;border-color:#c35a2244;color:var(--pri)">待确认</span></div>
+        <div class="week-item"><div><b>周五 晚餐</b><div class="wk">家常鱼片 + 菌菇时蔬</div></div><span class="tag">已锁定</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="head"><h3>购物清单 & 提醒</h3><span>可执行动作</span></div>
+      <div class="todo card">
+        <label class="todo-row"><input type="checkbox" checked>北豆腐 2 盒</label>
+        <label class="todo-row"><input type="checkbox">牛肉末 300g</label>
+        <label class="todo-row"><input type="checkbox">小番茄 1 盒</label>
+        <label class="todo-row"><input type="checkbox">西兰花 2 颗</label>
+        <div class="reminder">提醒：今晚 19:10 前完成晚餐，系统将于 18:20 再次提醒你开始备餐。</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="head"><h3>为什么这个方案更靠谱</h3><span>产品能力</span></div>
+      <div class="trust card">
+        <ul>
+          <li>不是“炫 UI”页面：每个模块都对应真实产品动作（计划、采购、提醒、执行）。</li>
+          <li>围绕「今天能做」的信息架构，减少用户决策负担。</li>
+          <li>可直接映射业务字段：餐次状态、周计划条目、清单项、提醒策略。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <button class="on">首页</button><button>计划</button><button>发现</button><button>我的</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const root=document.documentElement, key='cultra_theme', t=document.getElementById('toast');
+    const saved=localStorage.getItem(key); if(saved) root.setAttribute('data-theme',saved);
+    document.getElementById('themeBtn').onclick=()=>{const n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);localStorage.setItem(key,n);show(n==='dark'?'深色模式已开启':'浅色模式已开启')};
+    document.querySelectorAll('.tap').forEach(el=>el.onclick=()=>show(el.dataset.msg||'已处理'));
+    function show(msg){t.textContent=msg;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),1500)}
+  </script>
+</body>
+</html>
