@@ -2,14 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { ProductNav } from '@/components/product-nav';
-
-type NavKey = 'home' | 'plan' | 'weekly' | 'shopping';
-
-type HeroAction = {
-  href: '/' | '/plan' | '/weekly' | '/shopping';
-  label: string;
-  variant?: 'primary' | 'secondary';
-};
+import type { HeroAction, NavKey } from '@/types/product';
 
 type ProductPageShellProps = {
   activeNav: NavKey;

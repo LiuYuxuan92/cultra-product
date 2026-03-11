@@ -1,13 +1,15 @@
 import Link from 'next/link';
 
-const navItems = [
+import type { NavHref, NavKey } from '@/types/product';
+
+const navItems: { href: NavHref; label: string; key: NavKey }[] = [
   { href: '/', label: '首页', key: 'home' },
   { href: '/plan', label: '计划', key: 'plan' },
   { href: '/weekly', label: '周视图', key: 'weekly' },
   { href: '/shopping', label: '采购', key: 'shopping' }
-] as const;
+];
 
-export function ProductNav({ active }: { active: (typeof navItems)[number]['key'] }) {
+export function ProductNav({ active }: { active: NavKey }) {
   return (
     <div className="bottomWrap">
       <nav className="bottomNav" aria-label="产品导航">

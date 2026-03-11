@@ -1,5 +1,8 @@
 import { ProductPageShell } from '@/components/product-page-shell';
 import { SectionHeader } from '@/components/section-header';
+import { MetricCards } from '@/components/ui/metric-cards';
+import { QuickActionGrid } from '@/components/ui/quick-action-grid';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { planData } from '@/mock/plan';
 
 export function PlanPage() {
@@ -34,15 +37,7 @@ export function PlanPage() {
     >
       <section className="sectionBlock">
         <SectionHeader title="今日指标" subtitle="先确认能量、蛋白和备餐成本" right="执行版" />
-        <div className="statsGrid">
-          {planData.metrics.map((metric) => (
-            <article key={metric.label} className="statCard">
-              <b>{metric.value}</b>
-              <small>{metric.label}</small>
-              <div className="trendTag">{metric.trend}</div>
-            </article>
-          ))}
-        </div>
+        <MetricCards items={planData.metrics} />
       </section>
 
       <section className="sectionBlock">
@@ -55,7 +50,7 @@ export function PlanPage() {
                   <b>{block.title}</b>
                   <span>{block.desc}</span>
                 </div>
-                <span className={block.accent === 'warm' ? 'labelWarm' : 'labelOk'}>{block.status}</span>
+                <StatusBadge accent={block.accent}>{block.status}</StatusBadge>
               </div>
               <div className="detailList">
                 {block.items.map((item) => (
@@ -72,17 +67,7 @@ export function PlanPage() {
 
       <section className="sectionBlock">
         <SectionHeader title="调节方案" subtitle="临时变化也能保持整体结构" />
-        <div className="actionsGrid">
-          {planData.adjustments.map((action) => (
-            <article key={action.title} className="quickCard">
-              <span className="quickTag">{action.tag}</span>
-              <div>
-                <b>{action.title}</b>
-                <p>{action.desc}</p>
-              </div>
-            </article>
-          ))}
-        </div>
+        <QuickActionGrid items={planData.adjustments} />
       </section>
 
       <section className="sectionBlock">

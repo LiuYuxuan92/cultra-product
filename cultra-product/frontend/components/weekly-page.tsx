@@ -1,5 +1,8 @@
 import { ProductPageShell } from '@/components/product-page-shell';
 import { SectionHeader } from '@/components/section-header';
+import { MetricCards } from '@/components/ui/metric-cards';
+import { QuickActionGrid } from '@/components/ui/quick-action-grid';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { weeklyData } from '@/mock/weekly';
 
 export function WeeklyPage() {
@@ -34,15 +37,7 @@ export function WeeklyPage() {
     >
       <section className="sectionBlock">
         <SectionHeader title="一周概况" subtitle="先看覆盖率、备餐和预算" right="7 天" />
-        <div className="statsGrid">
-          {weeklyData.overview.map((metric) => (
-            <article key={metric.label} className="statCard">
-              <b>{metric.value}</b>
-              <small>{metric.label}</small>
-              <div className="trendTag">{metric.trend}</div>
-            </article>
-          ))}
-        </div>
+        <MetricCards items={weeklyData.overview} />
       </section>
 
       <section className="sectionBlock">
@@ -55,7 +50,7 @@ export function WeeklyPage() {
                   <b>{day.day}</b>
                   <span>{day.theme}</span>
                 </div>
-                <span className={day.accent === 'warm' ? 'labelWarm' : 'labelOk'}>{day.status}</span>
+                <StatusBadge accent={day.accent}>{day.status}</StatusBadge>
               </div>
               <div className="dayMeals">
                 {day.meals.map((meal) => (
@@ -79,7 +74,7 @@ export function WeeklyPage() {
                 <b>{item.title}</b>
                 <span>{item.desc}</span>
               </div>
-              <span className={item.accent === 'warm' ? 'labelWarm' : 'labelOk'}>{item.status}</span>
+              <StatusBadge accent={item.accent}>{item.status}</StatusBadge>
             </div>
           ))}
         </article>
@@ -87,17 +82,7 @@ export function WeeklyPage() {
 
       <section className="sectionBlock">
         <SectionHeader title="批量策略" subtitle="让周计划真正落到厨房和预算" />
-        <div className="actionsGrid">
-          {weeklyData.batchActions.map((action) => (
-            <article key={action.title} className="quickCard">
-              <span className="quickTag">{action.tag}</span>
-              <div>
-                <b>{action.title}</b>
-                <p>{action.desc}</p>
-              </div>
-            </article>
-          ))}
-        </div>
+        <QuickActionGrid items={weeklyData.batchActions} />
       </section>
     </ProductPageShell>
   );

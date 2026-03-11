@@ -1,5 +1,7 @@
 import { ProductPageShell } from '@/components/product-page-shell';
 import { SectionHeader } from '@/components/section-header';
+import { MetricCards } from '@/components/ui/metric-cards';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { shoppingData } from '@/mock/shopping';
 
 export function ShoppingPage() {
@@ -34,15 +36,7 @@ export function ShoppingPage() {
     >
       <section className="sectionBlock">
         <SectionHeader title="采购概况" subtitle="预算、品项和区域都先看清楚" right="同步计划" />
-        <div className="statsGrid">
-          {shoppingData.summary.map((metric) => (
-            <article key={metric.label} className="statCard">
-              <b>{metric.value}</b>
-              <small>{metric.label}</small>
-              <div className="trendTag">{metric.trend}</div>
-            </article>
-          ))}
-        </div>
+        <MetricCards items={shoppingData.summary} />
       </section>
 
       <section className="sectionBlock">
@@ -72,7 +66,7 @@ export function ShoppingPage() {
                 <b>{item.title}</b>
                 <span>{item.desc}</span>
               </div>
-              <span className={item.accent === 'warm' ? 'labelWarm' : 'labelOk'}>{item.status}</span>
+              <StatusBadge accent={item.accent}>{item.status}</StatusBadge>
             </div>
           ))}
         </article>
