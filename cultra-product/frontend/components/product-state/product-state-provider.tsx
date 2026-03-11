@@ -4,7 +4,8 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 type Accent = 'ok' | 'warm';
 
-type StatusRecord = Record<string, { status: string; accent: Accent }>;
+type MealContent = { title: string; desc: string; time: string };
+type StatusRecord = Record<string, { status: string; accent: Accent; meal?: MealContent }>;
 type ChecklistRecord = Record<string, boolean>;
 
 type ProductStateContextValue = {
@@ -13,7 +14,7 @@ type ProductStateContextValue = {
   shoppingChecks: ChecklistRecord;
   shoppingListReady: boolean;
   feedback: string | null;
-  setPlanStatus: (key: string, value: { status: string; accent: Accent }) => void;
+  setPlanStatus: (key: string, value: { status: string; accent: Accent; meal?: MealContent }) => void;
   setWeeklyStatus: (key: string, value: { status: string; accent: Accent }) => void;
   toggleShoppingCheck: (key: string, next?: boolean) => void;
   applyTodayPlan: () => void;
@@ -31,6 +32,8 @@ export function ProductStateProvider({ children }: { children: React.ReactNode }
   const [shoppingChecks, setShoppingChecks] = useState<ChecklistRecord>({});
   const [shoppingListReady, setShoppingListReady] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+
+    Object.values(planStatuses).filter((s) => s.status === '已锁定').length;
 
   useEffect(() => {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -80,7 +83,11 @@ export function ProductStateProvider({ children }: { children: React.ReactNode }
       addFeaturedDishToPlan: () => {
         setPlanStatuses((prev) => ({
           ...prev,
-          '晚餐模块': { status: '已锁定', accent: 'ok' }
+          '晚餐模块': { 
+            status: '已锁定', 
+            accent: 'ok',
+            meal: { title: '低脂麻婆豆腐碗', desc: '保留川味灵魂，优化油盐比例，搭配糙米饭与时蔬', time: '19:10' }
+          }
         }));
         setFeedback('主推荐菜已加入今晚菜单');
       },

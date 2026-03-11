@@ -33,18 +33,40 @@ export function HomePage() {
     const current = planStatuses[block.title] ?? { status: block.status, accent: block.accent };
     return current.status !== '已锁定';
   }).length;
+  const lockedPlanCount = 3 - pendingPlanCount;
 
   const shoppingItems: { label: string; checked: boolean }[] = shopping.groups.flatMap((group) =>
     [...group.items].map((item) => ({ label: item.label, checked: item.checked }))
   );
   const checkedCount = shoppingItems.filter((item) => shoppingChecks[item.label] ?? item.checked).length;
+  const shoppingPercent = shoppingItems.length > 0 ? Math.round((checkedCount / shoppingItems.length) * 100) : 0;
+
+  // Dynamic metrics based on actual state
+  const dynamicMetrics = [
+    { 
+      value: lockedPlanCount === 3 ? '1860' : lockedPlanCount === 2 ? '1720' : lockedPlanCount === 1 ? '1580' : '1440', 
+      label: '日目标 kcal', 
+      trend: lockedPlanCount === 3 ? '已锁定全部' : lockedPlanCount > 0 ? `已规划 ${lockedPlanCount}/3` : '待规划' 
+    },
+    { 
+      value: lockedPlanCount === 3 ? '98g' : lockedPlanCount === 2 ? '76g' : lockedPlanCount === 1 ? '54g' : '32g', 
+      label: '已规划蛋白', 
+      trend: lockedPlanCount > 0 ? '↑ 随餐次增加' : '待加入' 
+    },
+    { 
+      value: `${shoppingPercent}%`, 
+      label: '采购完成度', 
+      trend: checkedCount === shoppingItems.length ? '✓ 已备齐' : '继续补货' 
+    }
+  ];
+
   const shoppingPreview = {
     title: home.shoppingList.title,
     items: home.shoppingList.items.map((item) => ({
       ...item,
       checked: shoppingChecks[item.label] ?? item.checked
     })),
-    note: `已完成 ${checkedCount}/${shoppingItems.length} 项采购，${checkedCount === shoppingItems.length ? '本周食材已备齐。' : '还可继续补货。'}`
+    note: `已完成 ${checkedCount}/${shoppingItems.length} 项采购 (${shoppingPercent}%)，${checkedCount === shoppingItems.length ? '本周食材已备齐。' : '还可继续补货。'}`
   };
 
   const weeklyPreview = home.weeklyPreview.map((item) => {
@@ -78,7 +100,7 @@ export function HomePage() {
         onViewWeekly={() => router.push('/weekly')}
       />
 
-      <DashboardMetrics metrics={home.metrics} />
+      <DashboardMetrics metrics={dynamicMetrics} />
 
       <QuickActions actions={home.quickActions} onGenerateShoppingList={generateShoppingList} />
 
