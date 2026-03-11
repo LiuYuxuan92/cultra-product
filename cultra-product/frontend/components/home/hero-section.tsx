@@ -7,6 +7,8 @@ type HeroSectionProps = {
   dailyMode: HomeData['dailyMode'];
   completionPercent: HomeData['completionPercent'];
   plannerMeals: HomeData['plannerMeals'];
+  onApplyPlan: () => void;
+  onViewWeekly: () => void;
 };
 
 export function HeroSection({
@@ -14,7 +16,9 @@ export function HeroSection({
   hero,
   dailyMode,
   completionPercent,
-  plannerMeals
+  plannerMeals,
+  onApplyPlan,
+  onViewWeekly
 }: HeroSectionProps) {
   return (
     <section className="heroPanel">
@@ -47,8 +51,8 @@ export function HeroSection({
           </h2>
           <p className="heroDesc">{hero.description}</p>
           <div className="heroActions">
-            <button className="btnPrimary">立即规划</button>
-            <button className="btnSecondary">查看周计划</button>
+            <button className="btnPrimary" onClick={onApplyPlan}>立即规划</button>
+            <button className="btnSecondary" onClick={onViewWeekly}>查看周计划</button>
           </div>
           <div className="heroNote">{hero.note}</div>
         </div>

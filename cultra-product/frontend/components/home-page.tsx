@@ -1,5 +1,8 @@
 'use client';
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+
 import { BottomNav } from '@/components/home/bottom-nav';
 import { DashboardMetrics } from '@/components/home/dashboard-metrics';
 import { FeaturedDish } from '@/components/home/featured-dish';
@@ -14,7 +17,17 @@ import { getDashboardSeed } from '@/services/mock/dashboard';
 
 export function HomePage() {
   const { home, plan, shopping, weekly } = getDashboardSeed();
-  const { planStatuses, weeklyStatuses, shoppingChecks } = useProductState();
+  const router = useRouter();
+  const {
+    planStatuses,
+    weeklyStatuses,
+    shoppingChecks,
+    applyTodayPlan,
+    addFeaturedDishToPlan,
+    generateShoppingList,
+    feedback,
+    setFeedback
+  } = useProductState();
 
   const pendingPlanCount = plan.mealBlocks.filter((block) => {
     const current = planStatuses[block.title] ?? { status: block.status, accent: block.accent };
@@ -47,23 +60,31 @@ export function HomePage() {
         : '今日餐次都已锁定，接下来只需要按提醒执行即可。'
   };
 
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = window.setTimeout(() => setFeedback(null), 1800);
+    return () => window.clearTimeout(timer);
+  }, [feedback, setFeedback]);
+
   return (
     <main className="appShell">
       <HeroSection
         todayLabel={home.todayLabel}
         hero={home.hero}
         dailyMode={home.dailyMode}
-        completionPercent={home.completionPercent}
+        completionPercent={pendingPlanCount === 0 ? 100 : Math.max(34, Math.round(((3 - pendingPlanCount) / 3) * 100))}
         plannerMeals={home.plannerMeals}
+        onApplyPlan={applyTodayPlan}
+        onViewWeekly={() => router.push('/weekly')}
       />
 
       <DashboardMetrics metrics={home.metrics} />
 
-      <QuickActions actions={home.quickActions} />
+      <QuickActions actions={home.quickActions} onGenerateShoppingList={generateShoppingList} />
 
       <ReminderBanner reminder={reminder} />
 
-      <FeaturedDish dish={home.featuredDish} />
+      <FeaturedDish dish={home.featuredDish} onAddToPlan={addFeaturedDishToPlan} />
 
       <section className="sectionBlock">
         <SectionHeader title="真实产品模块" subtitle="补上周计划与清单，不破坏整体美感" />
@@ -85,6 +106,7 @@ export function HomePage() {
       </section>
 
       <BottomNav items={home.bottomNav} />
+      {feedback ? <div className="toast show">{feedback}</div> : null}
     </main>
   );
 }

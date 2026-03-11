@@ -4,9 +4,10 @@ import { SectionHeader } from '@/components/home/section-header';
 
 type FeaturedDishProps = {
   dish: HomeData['featuredDish'];
+  onAddToPlan: () => void;
 };
 
-export function FeaturedDish({ dish }: FeaturedDishProps) {
+export function FeaturedDish({ dish, onAddToPlan }: FeaturedDishProps) {
   return (
     <section className="sectionBlock">
       <SectionHeader title="本周主打" subtitle="保留上一版高级感的主推荐卡" right="可直接进计划" />
@@ -39,7 +40,7 @@ export function FeaturedDish({ dish }: FeaturedDishProps) {
           ))}
         </div>
         <div className="featuredFoot">
-          <button className="btnPrimary featuredBtn">加入今日菜单</button>
+          <button className="btnPrimary featuredBtn" onClick={onAddToPlan}>加入今日菜单</button>
           <button className="saveButton" type="button">
             ♡
           </button>

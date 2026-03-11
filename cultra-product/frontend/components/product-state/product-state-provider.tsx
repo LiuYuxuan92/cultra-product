@@ -11,9 +11,15 @@ type ProductStateContextValue = {
   planStatuses: StatusRecord;
   weeklyStatuses: StatusRecord;
   shoppingChecks: ChecklistRecord;
+  shoppingListReady: boolean;
+  feedback: string | null;
   setPlanStatus: (key: string, value: { status: string; accent: Accent }) => void;
   setWeeklyStatus: (key: string, value: { status: string; accent: Accent }) => void;
   toggleShoppingCheck: (key: string, next?: boolean) => void;
+  applyTodayPlan: () => void;
+  addFeaturedDishToPlan: () => void;
+  generateShoppingList: () => void;
+  setFeedback: (message: string | null) => void;
 };
 
 const ProductStateContext = createContext<ProductStateContextValue | null>(null);
@@ -23,6 +29,8 @@ export function ProductStateProvider({ children }: { children: React.ReactNode }
   const [planStatuses, setPlanStatuses] = useState<StatusRecord>({});
   const [weeklyStatuses, setWeeklyStatuses] = useState<StatusRecord>({});
   const [shoppingChecks, setShoppingChecks] = useState<ChecklistRecord>({});
+  const [shoppingListReady, setShoppingListReady] = useState(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
 
   useEffect(() => {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -32,10 +40,12 @@ export function ProductStateProvider({ children }: { children: React.ReactNode }
         planStatuses?: StatusRecord;
         weeklyStatuses?: StatusRecord;
         shoppingChecks?: ChecklistRecord;
+        shoppingListReady?: boolean;
       };
       setPlanStatuses(parsed.planStatuses ?? {});
       setWeeklyStatuses(parsed.weeklyStatuses ?? {});
       setShoppingChecks(parsed.shoppingChecks ?? {});
+      setShoppingListReady(parsed.shoppingListReady ?? false);
     } catch {
       // noop
     }
@@ -44,21 +54,49 @@ export function ProductStateProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     window.localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ planStatuses, weeklyStatuses, shoppingChecks })
+      JSON.stringify({ planStatuses, weeklyStatuses, shoppingChecks, shoppingListReady })
     );
-  }, [planStatuses, weeklyStatuses, shoppingChecks]);
+  }, [planStatuses, weeklyStatuses, shoppingChecks, shoppingListReady]);
 
   const value = useMemo<ProductStateContextValue>(
     () => ({
       planStatuses,
       weeklyStatuses,
       shoppingChecks,
+      shoppingListReady,
+      feedback,
       setPlanStatus: (key, next) => setPlanStatuses((prev) => ({ ...prev, [key]: next })),
       setWeeklyStatus: (key, next) => setWeeklyStatuses((prev) => ({ ...prev, [key]: next })),
       toggleShoppingCheck: (key, next) =>
-        setShoppingChecks((prev) => ({ ...prev, [key]: typeof next === 'boolean' ? next : !prev[key] }))
+        setShoppingChecks((prev) => ({ ...prev, [key]: typeof next === 'boolean' ? next : !prev[key] })),
+      applyTodayPlan: () => {
+        setPlanStatuses({
+          '早餐模块': { status: '已锁定', accent: 'ok' },
+          '午餐模块': { status: '已锁定', accent: 'ok' },
+          '晚餐模块': { status: '已锁定', accent: 'ok' }
+        });
+        setFeedback('今日三餐已一键锁定');
+      },
+      addFeaturedDishToPlan: () => {
+        setPlanStatuses((prev) => ({
+          ...prev,
+          '晚餐模块': { status: '已锁定', accent: 'ok' }
+        }));
+        setFeedback('主推荐菜已加入今晚菜单');
+      },
+      generateShoppingList: () => {
+        setShoppingListReady(true);
+        setShoppingChecks((prev) => ({
+          '北豆腐 2 盒': prev['北豆腐 2 盒'] ?? false,
+          '牛肉末 300g': prev['牛肉末 300g'] ?? false,
+          '小番茄 1 盒': prev['小番茄 1 盒'] ?? false,
+          '西兰花 2 颗': prev['西兰花 2 颗'] ?? false
+        }));
+        setFeedback('采购清单已生成，可直接去采购页查看');
+      },
+      setFeedback
     }),
-    [planStatuses, weeklyStatuses, shoppingChecks]
+    [planStatuses, weeklyStatuses, shoppingChecks, shoppingListReady, feedback]
   );
 
   return <ProductStateContext.Provider value={value}>{children}</ProductStateContext.Provider>;
