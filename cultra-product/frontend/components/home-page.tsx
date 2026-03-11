@@ -7,9 +7,11 @@ import { ReminderBanner } from '@/components/home/reminder-banner';
 import { SectionHeader } from '@/components/home/section-header';
 import { ShoppingPreview } from '@/components/home/shopping-preview';
 import { WeeklyPreview } from '@/components/home/weekly-preview';
-import { homeData } from '@/mock/home';
+import { getHomeData } from '@/services/mock/home';
 
 export function HomePage() {
+  const homeData = getHomeData();
+
   return (
     <main className="appShell">
       <HeroSection

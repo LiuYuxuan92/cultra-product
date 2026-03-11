@@ -2,9 +2,11 @@ import { ProductPageShell } from '@/components/product-page-shell';
 import { SectionHeader } from '@/components/section-header';
 import { MetricCards } from '@/components/ui/metric-cards';
 import { StatusBadge } from '@/components/ui/status-badge';
-import { shoppingData } from '@/mock/shopping';
+import { getShoppingData } from '@/services/mock/shopping';
 
 export function ShoppingPage() {
+  const shoppingData = getShoppingData();
+
   return (
     <ProductPageShell
       activeNav="shopping"

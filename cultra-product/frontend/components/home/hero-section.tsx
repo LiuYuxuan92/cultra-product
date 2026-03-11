@@ -1,3 +1,4 @@
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 import type { HomeData } from '@/mock/home';
 
 type HeroSectionProps = {
@@ -25,9 +26,7 @@ export function HeroSection({
             <p className="subtle">高级饮食计划台</p>
           </div>
         </div>
-        <button className="themeButton" type="button">
-          🌗
-        </button>
+        <ThemeToggle />
       </div>
 
       <div className="datePill">

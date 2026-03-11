@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { ProductNav } from '@/components/product-nav';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 import type { HeroAction, NavKey } from '@/types/product';
 
 type ProductPageShellProps = {
@@ -40,9 +41,7 @@ export function ProductPageShell({
               <p className="subtle">高级饮食计划台</p>
             </div>
           </div>
-          <button className="themeButton" type="button" aria-label="切换主题">
-            🌗
-          </button>
+          <ThemeToggle />
         </div>
 
         <div className="datePill">

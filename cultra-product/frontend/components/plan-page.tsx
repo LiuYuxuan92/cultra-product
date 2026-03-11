@@ -3,9 +3,11 @@ import { SectionHeader } from '@/components/section-header';
 import { MetricCards } from '@/components/ui/metric-cards';
 import { QuickActionGrid } from '@/components/ui/quick-action-grid';
 import { StatusBadge } from '@/components/ui/status-badge';
-import { planData } from '@/mock/plan';
+import { getPlanData } from '@/services/mock/plan';
 
 export function PlanPage() {
+  const planData = getPlanData();
+
   return (
     <ProductPageShell
       activeNav="plan"

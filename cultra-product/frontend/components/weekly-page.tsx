@@ -3,9 +3,11 @@ import { SectionHeader } from '@/components/section-header';
 import { MetricCards } from '@/components/ui/metric-cards';
 import { QuickActionGrid } from '@/components/ui/quick-action-grid';
 import { StatusBadge } from '@/components/ui/status-badge';
-import { weeklyData } from '@/mock/weekly';
+import { getWeeklyData } from '@/services/mock/weekly';
 
 export function WeeklyPage() {
+  const weeklyData = getWeeklyData();
+
   return (
     <ProductPageShell
       activeNav="weekly"
