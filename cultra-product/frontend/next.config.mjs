@@ -1,8 +1,1 @@
-const nextConfig = {
-  reactStrictMode: true,
-  experimental: {
-    typedRoutes: true
-  }
-};
-
-export default nextConfig;
+const nextConfig = { reactStrictMode: true }; export default nextConfig;
