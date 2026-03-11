@@ -18,6 +18,7 @@ type ProductStateContextValue = {
   setWeeklyStatus: (key: string, value: { status: string; accent: Accent }) => void;
   toggleShoppingCheck: (key: string, next?: boolean) => void;
   applyTodayPlan: () => void;
+  applyTodayPlanWithMeals: () => void;
   addFeaturedDishToPlan: () => void;
   generateShoppingList: () => void;
   setFeedback: (message: string | null) => void;
@@ -32,8 +33,6 @@ export function ProductStateProvider({ children }: { children: React.ReactNode }
   const [shoppingChecks, setShoppingChecks] = useState<ChecklistRecord>({});
   const [shoppingListReady, setShoppingListReady] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
-
-    Object.values(planStatuses).filter((s) => s.status === '已锁定').length;
 
   useEffect(() => {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -79,6 +78,26 @@ export function ProductStateProvider({ children }: { children: React.ReactNode }
           '晚餐模块': { status: '已锁定', accent: 'ok' }
         });
         setFeedback('今日三餐已一键锁定');
+      },
+      applyTodayPlanWithMeals: () => {
+        setPlanStatuses({
+          '早餐模块': { 
+            status: '已锁定', 
+            accent: 'ok',
+            meal: { title: '早餐 · 南瓜小米粥', desc: '轻暖开胃，补足早间碳水', time: '08:00' }
+          },
+          '午餐模块': { 
+            status: '已锁定', 
+            accent: 'ok',
+            meal: { title: '午餐 · 宫保鸡丁配杂粮饭', desc: '优先蛋白与稳定饱腹感', time: '12:30' }
+          },
+          '晚餐模块': { 
+            status: '已锁定', 
+            accent: 'ok',
+            meal: { title: '晚餐 · 低脂麻婆豆腐碗', desc: '保留川味灵魂，优化油盐比例', time: '19:10' }
+          }
+        });
+        setFeedback('已生成完整今日计划，三餐已安排');
       },
       addFeaturedDishToPlan: () => {
         setPlanStatuses((prev) => ({

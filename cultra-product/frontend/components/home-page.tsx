@@ -23,12 +23,14 @@ export function HomePage() {
     weeklyStatuses,
     shoppingChecks,
     applyTodayPlan,
+    applyTodayPlanWithMeals,
     addFeaturedDishToPlan,
     generateShoppingList,
     feedback,
     setFeedback
   } = useProductState();
 
+  // Calculate counts first
   const pendingPlanCount = plan.mealBlocks.filter((block) => {
     const current = planStatuses[block.title] ?? { status: block.status, accent: block.accent };
     return current.status !== '已锁定';
@@ -40,6 +42,25 @@ export function HomePage() {
   );
   const checkedCount = shoppingItems.filter((item) => shoppingChecks[item.label] ?? item.checked).length;
   const shoppingPercent = shoppingItems.length > 0 ? Math.round((checkedCount / shoppingItems.length) * 100) : 0;
+
+  // Circle progress: blend plan locked + shopping completion
+  const planProgress = lockedPlanCount / 3;
+  const shoppingProgress = shoppingPercent / 100;
+  const combinedProgress = Math.round(((planProgress * 0.6 + shoppingProgress * 0.4) * 100));
+
+  // Get actual meals from plan statuses
+  const getMealForBlock = (blockTitle: string, fallback: { title: string; desc: string; time: string }) => {
+    const current = planStatuses[blockTitle];
+    if (current?.status === '已锁定' && current.meal) {
+      return current.meal;
+    }
+    return fallback;
+  };
+
+  const actualMeals = home.plannerMeals.map((meal) => {
+    const blockKey = meal.title.split(' · ')[0] + '模块';
+    return getMealForBlock(blockKey, meal);
+  });
 
   // Dynamic metrics based on actual state
   const dynamicMetrics = [
@@ -94,9 +115,9 @@ export function HomePage() {
         todayLabel={home.todayLabel}
         hero={home.hero}
         dailyMode={home.dailyMode}
-        completionPercent={pendingPlanCount === 0 ? 100 : Math.max(34, Math.round(((3 - pendingPlanCount) / 3) * 100))}
-        plannerMeals={home.plannerMeals}
-        onApplyPlan={applyTodayPlan}
+        completionPercent={combinedProgress}
+        plannerMeals={actualMeals}
+        onApplyPlan={applyTodayPlanWithMeals}
         onViewWeekly={() => router.push('/weekly')}
       />
 
