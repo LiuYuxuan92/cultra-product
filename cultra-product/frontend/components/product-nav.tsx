@@ -6,7 +6,9 @@ const navItems: { href: NavHref; label: string; key: NavKey }[] = [
   { href: '/', label: '首页', key: 'home' },
   { href: '/plan', label: '计划', key: 'plan' },
   { href: '/weekly', label: '周视图', key: 'weekly' },
-  { href: '/shopping', label: '采购', key: 'shopping' }
+  { href: '/shopping', label: '采购', key: 'shopping' },
+  { href: '/recipe', label: '发现', key: 'discover' },
+  { href: '/settings', label: '我的', key: 'profile' }
 ];
 
 export function ProductNav({ active }: { active: NavKey }) {
