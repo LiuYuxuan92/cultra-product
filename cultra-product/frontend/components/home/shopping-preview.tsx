@@ -1,7 +1,9 @@
-import type { HomeData } from '@/mock/home';
-
 type ShoppingPreviewProps = {
-  shoppingList: HomeData['shoppingList'];
+  shoppingList: {
+    title: string;
+    items: { label: string; checked: boolean }[];
+    note: string;
+  };
 };
 
 export function ShoppingPreview({ shoppingList }: ShoppingPreviewProps) {

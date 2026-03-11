@@ -1,7 +1,5 @@
-import type { HomeData } from '@/mock/home';
-
 type WeeklyPreviewProps = {
-  items: HomeData['weeklyPreview'];
+  items: { title: string; desc: string; status: string; accent: 'ok' | 'warm' }[];
 };
 
 export function WeeklyPreview({ items }: WeeklyPreviewProps) {

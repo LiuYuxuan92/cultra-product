@@ -1,3 +1,5 @@
+'use client';
+
 import { BottomNav } from '@/components/home/bottom-nav';
 import { DashboardMetrics } from '@/components/home/dashboard-metrics';
 import { FeaturedDish } from '@/components/home/featured-dish';
@@ -7,34 +9,67 @@ import { ReminderBanner } from '@/components/home/reminder-banner';
 import { SectionHeader } from '@/components/home/section-header';
 import { ShoppingPreview } from '@/components/home/shopping-preview';
 import { WeeklyPreview } from '@/components/home/weekly-preview';
-import { getHomeData } from '@/services/mock/home';
+import { useProductState } from '@/components/product-state/product-state-provider';
+import { getDashboardSeed } from '@/services/mock/dashboard';
 
 export function HomePage() {
-  const homeData = getHomeData();
+  const { home, plan, shopping, weekly } = getDashboardSeed();
+  const { planStatuses, weeklyStatuses, shoppingChecks } = useProductState();
+
+  const pendingPlanCount = plan.mealBlocks.filter((block) => {
+    const current = planStatuses[block.title] ?? { status: block.status, accent: block.accent };
+    return current.status !== '已锁定';
+  }).length;
+
+  const shoppingItems: { label: string; checked: boolean }[] = shopping.groups.flatMap((group) =>
+    [...group.items].map((item) => ({ label: item.label, checked: item.checked }))
+  );
+  const checkedCount = shoppingItems.filter((item) => shoppingChecks[item.label] ?? item.checked).length;
+  const shoppingPreview = {
+    title: home.shoppingList.title,
+    items: home.shoppingList.items.map((item) => ({
+      ...item,
+      checked: shoppingChecks[item.label] ?? item.checked
+    })),
+    note: `已完成 ${checkedCount}/${shoppingItems.length} 项采购，${checkedCount === shoppingItems.length ? '本周食材已备齐。' : '还可继续补货。'}`
+  };
+
+  const weeklyPreview = home.weeklyPreview.map((item) => {
+    const current = weeklyStatuses[item.title] ?? { status: item.status, accent: item.accent };
+    return { ...item, status: current.status, accent: current.accent };
+  });
+
+  const reminder = {
+    ...home.reminder,
+    desc:
+      pendingPlanCount > 0
+        ? `还有 ${pendingPlanCount} 个餐次状态待确认，建议优先完成今天的计划锁定。`
+        : '今日餐次都已锁定，接下来只需要按提醒执行即可。'
+  };
 
   return (
     <main className="appShell">
       <HeroSection
-        todayLabel={homeData.todayLabel}
-        hero={homeData.hero}
-        dailyMode={homeData.dailyMode}
-        completionPercent={homeData.completionPercent}
-        plannerMeals={homeData.plannerMeals}
+        todayLabel={home.todayLabel}
+        hero={home.hero}
+        dailyMode={home.dailyMode}
+        completionPercent={home.completionPercent}
+        plannerMeals={home.plannerMeals}
       />
 
-      <DashboardMetrics metrics={homeData.metrics} />
+      <DashboardMetrics metrics={home.metrics} />
 
-      <QuickActions actions={homeData.quickActions} />
+      <QuickActions actions={home.quickActions} />
 
-      <ReminderBanner reminder={homeData.reminder} />
+      <ReminderBanner reminder={reminder} />
 
-      <FeaturedDish dish={homeData.featuredDish} />
+      <FeaturedDish dish={home.featuredDish} />
 
       <section className="sectionBlock">
         <SectionHeader title="真实产品模块" subtitle="补上周计划与清单，不破坏整体美感" />
         <div className="weeklyGrid">
-          <WeeklyPreview items={homeData.weeklyPreview} />
-          <ShoppingPreview shoppingList={homeData.shoppingList} />
+          <WeeklyPreview items={weeklyPreview} />
+          <ShoppingPreview shoppingList={shoppingPreview} />
         </div>
       </section>
 
@@ -42,14 +77,14 @@ export function HomePage() {
         <article className="simpleCard trustCard">
           <div className="cardTitle">这一版为什么更平衡</div>
           <ul>
-            {homeData.trustPoints.map((point) => (
+            {home.trustPoints.map((point) => (
               <li key={point}>{point}</li>
             ))}
           </ul>
         </article>
       </section>
 
-      <BottomNav items={homeData.bottomNav} />
+      <BottomNav items={home.bottomNav} />
     </main>
   );
 }
